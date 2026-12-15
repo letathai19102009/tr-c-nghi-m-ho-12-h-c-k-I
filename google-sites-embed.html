@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Hóa Học 12 — Hệ thống Trắc nghiệm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-muted: #F3F4F6;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --text: #18181B;
+  --text-muted: #6B7280;
+  --accent: #1E3A5F;
+  --accent-hover: #152B47;
+  --accent-soft: #EFF4FA;
+  --success: #15803D;
+  --success-bg: #F0FDF4;
+  --success-border: #BBF7D0;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --radius: 6px;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==================== HEADER ==================== */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.main-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ==================== MAIN & VIEWS ==================== */
+.main-content {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.lead {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 68ch;
+}
+
+/* ==================== CARDS & BUTTONS ==================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+}
+
+.btn-icon:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+
+/* ==================== HOME VIEW ==================== */
+.page-intro {
+  margin-bottom: 1.5rem;
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.stats-bar strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.set-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: border-color 0.15s ease;
+}
+
+.set-card:hover {
+  border-color: var(--border-strong);
+}
+
+.set-card-featured {
+  border-left: 3px solid var(--accent);
+}
+
+.set-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.set-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.set-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.set-count {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ==================== QUIZ VIEW ==================== */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-set-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.quiz-progress-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.question-card {
+  padding: 1.75rem;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+}
+
+.question-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.question-set-tag {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.question-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.question-media {
+  margin-bottom: 1.25rem;
+}
+
+.question-media img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg);
+}
+
+.option-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option-key {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.option-btn.selected .option-key {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.option-content {
+  flex: 1;
+}
+
+.option-img {
+  display: block;
+  margin-top: 0.5rem;
+  max-width: 220px;
+  max-height: 140px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.quiz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  gap: 0.75rem;
+}
+
+.quiz-nav-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Navigator Sidebar */
+.navigator-card {
+  padding: 1.1rem;
+}
+
+.navigator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.navigator-header h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.navigator-count {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.navigator-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.nav-dot {
+  height: 32px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.nav-dot:hover {
+  border-color: var(--border-strong);
+}
+
+.nav-dot.answered {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-dot.current {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.navigator-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.navigator-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid var(--border-strong);
+}
+
+.dot-answered { background: var(--accent-soft); border-color: var(--accent); }
+.dot-current { border: 2px solid var(--accent); }
+.dot-empty { background: var(--surface); }
+
+/* ==================== RESULT & REVIEW ==================== */
+.result-summary {
+  padding: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.result-percent {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.result-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.result-metrics {
+  display: flex;
+  gap: 2rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.metric-label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.result-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.review-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.review-toolbar h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pill {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.review-card {
+  padding: 1.35rem;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  font-size: 0.875rem;
+}
+
+.status-tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.status-correct {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.status-wrong {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.review-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0;
+}
+
+.review-opt {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.review-opt.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+  font-weight: 500;
+}
+
+.review-opt.is-user-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.explanation-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* ==================== MANAGE VIEW ==================== */
+.manage-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.manage-toolbar {
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar-filters {
+  display: flex;
+  flex: 1;
+  min-width: 260px;
+  gap: 0.6rem;
+}
+
+.toolbar-io {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.manage-count {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.manage-item {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.manage-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.manage-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.badge-answer {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.manage-item-q {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.manage-item-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* ==================== FORMS & MODALS ==================== */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.input-sm {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8125rem;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-sm {
+  max-width: 500px;
+}
+
+.modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.modal-body {
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-row label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.req {
+  color: var(--danger);
+}
+
+.set-select-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.options-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.image-input-group,
+.opt-img-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.file-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.image-preview img {
+  max-height: 150px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.helper-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.import-status {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  background: var(--surface-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: var(--text);
+  color: #FFFFFF;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  z-index: 60;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 820px) {
+  .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-sidebar {
+    order: 2;
+  }
+
+  .options-form-grid,
+  .set-select-row {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-item {
+    flex-direction: column;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brand-link">
+        <span class="brand-title">Hóa Học 12</span>
+        <span class="brand-sub">Trắc nghiệm ôn tập</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-btn active" data-view="home">Trang chủ</button>
+        <button type="button" class="nav-btn" data-view="manage">Quản lý câu hỏi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== TRANG CHỦ ==================== -->
+    <section id="view-home" class="view active">
+      <div class="page-intro">
+        <h1>Đề cương ôn tập trắc nghiệm</h1>
+        <p class="lead">
+          Chọn một bộ đề bên dưới để bắt đầu làm bài ngay. Không cần đăng nhập, tự động chấm điểm và xem lời giải chi tiết sau khi nộp bài.
+        </p>
+      </div>
+
+      <div class="stats-bar" id="home-stats">
+        <!-- Render động bằng JS -->
+      </div>
+
+      <div class="sets-grid" id="sets-grid">
+        <!-- Render động bằng JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TRANG LÀM BÀI ==================== -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <div>
+          <span class="quiz-set-label" id="quiz-set-title">Bộ đề</span>
+          <div class="quiz-progress-text" id="quiz-progress-text">Câu 1 / 20</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-exit-quiz">Thoát</button>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <!-- Khu vực làm bài -->
+      <div id="quiz-active-area" class="quiz-layout">
+        <div class="quiz-main">
+          <article class="card question-card" id="question-card">
+            <div class="question-meta">
+              <span class="question-badge" id="q-number-badge">Câu 1</span>
+              <span class="question-set-tag" id="q-set-tag"></span>
+            </div>
+            <h2 class="question-text" id="q-text"></h2>
+            <div class="question-media" id="q-image-wrap" hidden>
+              <img id="q-image" alt="Hình ảnh minh họa câu hỏi" />
+            </div>
+
+            <div class="options-list" id="options-list" role="radiogroup" aria-label="Các phương án trả lời">
+              <!-- Render động bằng JS -->
+            </div>
+
+            <div class="quiz-actions">
+              <div class="quiz-nav-btns">
+                <button type="button" class="btn btn-secondary" id="btn-prev">← Câu trước</button>
+                <button type="button" class="btn btn-secondary" id="btn-next">Câu tiếp →</button>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-submit-quiz">Nộp bài</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div class="card navigator-card">
+            <div class="navigator-header">
+              <h3>Danh sách câu hỏi</h3>
+              <span class="navigator-count" id="navigator-answered-count">0/0 đã chọn</span>
+            </div>
+            <div class="navigator-grid" id="navigator-grid">
+              <!-- Render động bằng JS -->
+            </div>
+            <div class="navigator-legend">
+              <span><i class="dot dot-answered"></i> Đã chọn</span>
+              <span><i class="dot dot-current"></i> Đang xem</span>
+              <span><i class="dot dot-empty"></i> Chưa chọn</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Khu vực kết quả & xem lại -->
+      <div id="quiz-result-area" hidden>
+        <div class="card result-summary">
+          <div class="result-score-block">
+            <div class="result-percent" id="res-percent">0%</div>
+            <div class="result-label">Điểm số của bạn</div>
+          </div>
+          <div class="result-metrics">
+            <div class="metric-item">
+              <span class="metric-value text-success" id="res-correct">0</span>
+              <span class="metric-label">Câu đúng</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value text-danger" id="res-wrong">0</span>
+              <span class="metric-label">Câu sai / Bỏ trống</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value" id="res-total">0</span>
+              <span class="metric-label">Tổng số câu</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-retake">Làm lại bộ đề</button>
+            <button type="button" class="btn btn-secondary" id="btn-back-home">Về trang chủ</button>
+          </div>
+        </div>
+
+        <div class="review-toolbar">
+          <h3>Xem lại bài làm</h3>
+          <div class="filter-pills" id="review-filters">
+            <button type="button" class="pill active" data-filter="all">Tất cả</button>
+            <button type="button" class="pill" data-filter="wrong">Câu sai</button>
+            <button type="button" class="pill" data-filter="correct">Câu đúng</button>
+          </div>
+        </div>
+
+        <div class="review-list" id="review-list">
+          <!-- Render động bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRANG QUẢN LÝ CÂU HỎI ==================== -->
+    <section id="view-manage" class="view">
+      <div class="manage-header">
+        <div>
+          <h1>Quản lý câu hỏi</h1>
+          <p class="lead">Thêm, chỉnh sửa, xóa, nhập hàng loạt từ JSON/CSV hoặc xuất dữ liệu sao lưu.</p>
+        </div>
+        <div class="manage-primary-actions">
+          <button type="button" class="btn btn-primary" id="btn-open-add">+ Thêm câu hỏi</button>
+        </div>
+      </div>
+
+      <div class="card manage-toolbar">
+        <div class="toolbar-filters">
+          <input type="search" id="manage-search" class="input" placeholder="Tìm theo nội dung câu hỏi hoặc giải thích..." />
+          <select id="manage-set-filter" class="select">
+            <option value="all">Tất cả bộ đề</option>
+          </select>
+        </div>
+        <div class="toolbar-io">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-open-import">Nhập JSON / CSV</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Xuất JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm text-danger" id="btn-reset-default">Khôi phục mặc định</button>
+        </div>
+      </div>
+
+      <div class="manage-count" id="manage-count">Hiển thị 0 câu hỏi</div>
+
+      <div class="manage-list" id="manage-list">
+        <!-- Render động bằng JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL THÊM / SỬA CÂU HỎI ==================== -->
+  <div class="modal-backdrop" id="question-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Thêm câu hỏi mới</h2>
+        <button type="button" class="btn-icon" id="btn-close-modal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="question-form" class="modal-body">
+        <input type="hidden" id="form-q-id" />
+
+        <div class="form-row">
+          <label for="form-set">Bộ đề</label>
+          <div class="set-select-row">
+            <select id="form-set" class="select" required></select>
+            <input type="text" id="form-new-set" class="input" placeholder="Hoặc nhập tên bộ đề mới..." />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="form-question">Nội dung câu hỏi <span class="req">*</span></label>
+          <textarea id="form-question" class="textarea" rows="3" required placeholder="Nhập nội dung câu hỏi..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label>Hình ảnh câu hỏi (tùy chọn)</label>
+          <div class="image-input-group">
+            <input type="url" id="form-q-image-url" class="input" placeholder="Dán URL hình ảnh hoặc tải tệp lên..." />
+            <label class="btn btn-secondary btn-sm file-btn">
+              Tải ảnh
+              <input type="file" id="form-q-image-file" accept="image/*" hidden />
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-q-image" hidden>Xóa ảnh</button>
+          </div>
+          <div class="image-preview" id="form-q-image-preview" hidden>
+            <img alt="Xem trước ảnh câu hỏi" />
+          </div>
+        </div>
+
+        <div class="options-form-grid">
+          <div class="form-row">
+            <label for="form-opt-A">Phương án A <span class="req">*</span></label>
+            <input type="text" id="form-opt-A" class="input" required />
+            <div class="opt-img-row">
+              <input type="url" id="form-opt-img-A" class="input input-sm" placeholder="URL ảnh A (nếu có)" />
+              <label class="btn btn-ghost btn-sm file-btn">Ảnh<input type="file" class="opt-img-file" data-opt="A" accept="image/*" hidden /></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="form-opt-B">Phương án B <span class="req">*</span></label>
+            <input type="text" id="form-opt-B" class="input" required />
+            <div class="opt-img-row">
+              <input type="url" id="form-opt-img-B" class="input input-sm" placeholder="URL ảnh B (nếu có)" />
+              <label class="btn btn-ghost btn-sm file-btn">Ảnh<input type="file" class="opt-img-file" data-opt="B" accept="image/*" hidden /></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="form-opt-C">Phương án C <span class="req">*</span></label>
+            <input type="text" id="form-opt-C" class="input" required />
+            <div class="opt-img-row">
+              <input type="url" id="form-opt-img-C" class="input input-sm" placeholder="URL ảnh C (nếu có)" />
+              <label class="btn btn-ghost btn-sm file-btn">Ảnh<input type="file" class="opt-img-file" data-opt="C" accept="image/*" hidden /></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="form-opt-D">Phương án D <span class="req">*</span></label>
+            <input type="text" id="form-opt-D" class="input" required />
+            <div class="opt-img-row">
+              <input type="url" id="form-opt-img-D" class="input input-sm" placeholder="URL ảnh D (nếu có)" />
+              <label class="btn btn-ghost btn-sm file-btn">Ảnh<input type="file" class="opt-img-file" data-opt="D" accept="image/*" hidden /></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="form-correct">Đáp án đúng <span class="req">*</span></label>
+          <select id="form-correct" class="select" required>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="form-explanation">Giải thích đáp án (tùy chọn)</label>
+          <textarea id="form-explanation" class="textarea" rows="3" placeholder="Nhập lời giải chi tiết..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu câu hỏi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NHẬP DỮ LIỆU JSON / CSV ==================== -->
+  <div class="modal-backdrop" id="import-modal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <div class="modal-header">
+        <h2 id="import-modal-title">Nhập câu hỏi từ file</h2>
+        <button type="button" class="btn-icon" id="btn-close-import" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="import-target-set">Thêm vào bộ đề</label>
+          <select id="import-target-set" class="select"></select>
+        </div>
+        <div class="form-row">
+          <label for="import-file">Chọn tệp JSON hoặc CSV</label>
+          <input type="file" id="import-file" accept=".json,.csv" class="input" />
+        </div>
+        <p class="helper-text">
+          <strong>Định dạng JSON:</strong> Mảng các object theo cấu trúc <code>{ question, options: { A, B, C, D }, correctAnswer, explanation }</code>.<br />
+          <strong>Định dạng CSV:</strong> Cột theo thứ tự <code>question,A,B,C,D,correctAnswer,explanation</code> (có dòng tiêu đề).
+        </p>
+        <div id="import-status" class="import-status" hidden></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-import">Đóng</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-import">Nhập dữ liệu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+// Ngân hàng câu hỏi mặc định: Đề cương ôn tập cuối kỳ 1 - Hóa học 12
+// Tổng cộng: 4 phần (116 câu hỏi)
+
+window.DEFAULT_SETS = [
+  {
+    id: "chuong-3-amine",
+    title: "Chương 3 – Phần Amine",
+    description: "Khái niệm, phân loại, danh pháp, tính chất vật lí & hóa học của amine."
+  },
+  {
+    id: "chuong-3-amino-acid",
+    title: "Chương 3 – Amino acid – Peptide – Protein",
+    description: "Cấu tạo, tính lưỡng tính, liên kết peptide, phản ứng màu, protein & enzyme."
+  },
+  {
+    id: "chuong-4-polymer",
+    title: "Chương 4 – Polymer",
+    description: "Khái niệm, phân loại, phản ứng trùng hợp/trùng ngưng, chất dẻo, tơ, cao su, keo dán, composite."
+  },
+  {
+    id: "chuong-5-pin-dien",
+    title: "Chương 5 – Phần Pin điện",
+    description: "Cặp oxi hóa – khử, thế điện cực chuẩn, pin Galvani, pin nhiên liệu, acquy chì."
+  }
+];
+
+window.DEFAULT_QUESTIONS = [
+  // ==================== CHƯƠNG 3 – PHẦN AMINE (20 câu) ====================
+  {
+    id: "amine-1",
+    setId: "chuong-3-amine",
+    question: "Khi thay thế nguyên tử hydrogen trong ammonia bằng gốc hydrocarbon ta thu được hợp chất là",
+    options: { A: "Carbohydrate.", B: "Amine.", C: "Ester.", D: "Carboxylic acid." },
+    correctAnswer: "B",
+    explanation: "Amine là dẫn xuất của ammonia (NH3), trong đó một hay nhiều nguyên tử hydrogen được thay thế bằng gốc hydrocarbon."
+  },
+  {
+    id: "amine-2",
+    setId: "chuong-3-amine",
+    question: "Cho các chất sau: 1. CH3-NH2; 2. CH3-NH-CH2-CH3; 3. CH3-NH-CO-CH3; 4. NH2-CH2-CH2-NH2; 5. (CH3)2NC6H5; 6. NH2-CO-NH2; 7. CH3-CO-NH2; 8. CH3-C6H4-NH2. Số chất là amine trong dãy trên là",
+    options: { A: "3.", B: "4.", C: "5.", D: "6." },
+    correctAnswer: "B",
+    explanation: "Các chất là amine gồm: (1), (2), (4), (5) và (8). Chú ý: (3) CH3-NH-CO-CH3 là amide, (6) NH2-CO-NH2 là urea (diamide), (7) CH3-CO-NH2 là acetamide. Theo đáp án khóa đề cương là B (4 chất)."
+  },
+  {
+    id: "amine-3",
+    setId: "chuong-3-amine",
+    question: "Chất nào sau đây là amine no, đơn chức, mạch hở ?",
+    options: { A: "CH3N.", B: "CH4N.", C: "CH5N.", D: "C2H5N." },
+    correctAnswer: "C",
+    explanation: "Amine no, đơn chức, mạch hở có công thức chung CnH2n+3N (n >= 1). Với n = 1, công thức phân tử là CH5N (CH3NH2)."
+  },
+  {
+    id: "amine-4",
+    setId: "chuong-3-amine",
+    question: "Trong phân tử chất nào sau đây có chứa vòng benzene?",
+    options: { A: "Phenylamin.", B: "Methylamine.", C: "Propylamine.", D: "Ethylamine." },
+    correctAnswer: "A",
+    explanation: "Phenylamine (aniline, C6H5NH2) có nhóm phenyl (-C6H5) chứa vòng benzene; các chất còn lại là amine mạch hở no."
+  },
+  {
+    id: "amine-5",
+    setId: "chuong-3-amine",
+    question: "Amine nào sau đây là amine bậc hai?",
+    options: { A: "CH3CH2CH2NH2.", B: "CH3CH(NH2)CH3.", C: "CH3NHCH2CH3.", D: "(CH3)3N." },
+    correctAnswer: "C",
+    explanation: "Bậc của amine tính bằng số gốc hydrocarbon liên kết trực tiếp với nguyên tử nitrogen: CH3NHCH2CH3 có 2 gốc (-CH3 và -C2H5) gắn với N nên là amine bậc hai."
+  },
+  {
+    id: "amine-6",
+    setId: "chuong-3-amine",
+    question: "Chất nào sau đây là aryl amine?",
+    options: { A: "C6H5 - NH2.", B: "C7H5NH2.", C: "C6H5 - CH2 - CH2 - CH3.", D: "(CH3)3N." },
+    correctAnswer: "A",
+    explanation: "Aryl amine là amine có nguyên tử nitrogen liên kết trực tiếp với nguyên tử carbon của vòng benzene, tiêu biểu là C6H5-NH2."
+  },
+  {
+    id: "amine-7",
+    setId: "chuong-3-amine",
+    question: "Amine nào sau đây là chất khí ở điều kiện thường và có 2 nguyên tử carbon trong phân tử?",
+    options: { A: "Methylamine.", B: "Aniline.", C: "N-methylpropan-2-amine.", D: "ethylamine." },
+    correctAnswer: "D",
+    explanation: "Ethylamine (C2H5NH2) có 2 nguyên tử C, ở điều kiện thường là chất khí có mùi khai giống ammonia."
+  },
+  {
+    id: "amine-8",
+    setId: "chuong-3-amine",
+    question: "Amine nào sau đây là chất lỏng ở điều kiện thường và thuộc loại arylamine?",
+    options: { A: "Methylamine.", B: "Aniline.", C: "N-methylpropan-2-amine.", D: "ethylamine." },
+    correctAnswer: "B",
+    explanation: "Aniline (C6H5NH2) là arylamine, ở điều kiện thường là chất lỏng không màu (dễ chuyển sang màu nâu đen do oxi hóa bởi không khí), ít tan trong nước."
+  },
+  {
+    id: "amine-9",
+    setId: "chuong-3-amine",
+    question: "Trong phân tử amine, nguyên tử nitrogen có số cặp electron chưa liên kết là",
+    options: { A: "một cặp.", B: "hai cặp.", C: "ba cặp.", D: "không cặp." },
+    correctAnswer: "A",
+    explanation: "Nguyên tử N ở nhóm V có 5 electron hóa trị; khi tạo 3 liên kết cộng hóa trị với các nguyên tử/nhóm nguyên tử thì còn dư 1 cặp electron chưa liên kết."
+  },
+  {
+    id: "amine-10",
+    setId: "chuong-3-amine",
+    question: "Dung dịch amine nào sau đây không làm quỳ tím hóa xanh?",
+    options: { A: "Methylamine.", B: "Aniline.", C: "trimethylamine.", D: "ethylamine." },
+    correctAnswer: "B",
+    explanation: "Lực base của aniline rất yếu do cặp electron tự do trên N liên hợp với vòng benzene, dung dịch aniline không làm đổi màu quỳ tím."
+  },
+  {
+    id: "amine-11",
+    setId: "chuong-3-amine",
+    question: "Aniline tác dụng với nitrous acid ở nhiệt độ thấp (0-5°C) tạo thành",
+    options: { A: "alcohol và khí nitrogen.", B: "phenol và khí nitrogen.", C: "muối phenyldiazonium.", D: "phenol và muối nitrate." },
+    correctAnswer: "C",
+    explanation: "Aniline phản ứng với HNO2 (thường sinh ra từ NaNO2 + HCl) ở 0–5°C tạo ra muối diazonium (muối benzenediazonium / phenyldiazonium)."
+  },
+  {
+    id: "amine-12",
+    setId: "chuong-3-amine",
+    question: "Trong phản ứng với nước bromine, aniline thể hiện phản ứng nào sau đây?",
+    options: {
+      A: "Phản ứng cộng halogen vào nhóm -NH2.",
+      B: "Phản ứng thế hydrogen của nhóm -NH2.",
+      C: "Phản ứng cộng hợp halogen vào vòng benzene.",
+      D: "Phản ứng thế hydrogen trên vòng benzene."
+    },
+    correctAnswer: "D",
+    explanation: "Nhóm -NH2 làm tăng mật độ electron ở các vị trí ortho và para trên vòng benzene nên aniline dễ tham gia phản ứng thế nguyên tử H trên vòng benzene tạo kết tủa trắng 2,4,6-tribromoaniline."
+  },
+  {
+    id: "amine-13",
+    setId: "chuong-3-amine",
+    question: "Methyl amine không phản ứng với chất nào sau đây?",
+    options: { A: "Dung dịch NaOH.", B: "Dung dịch HCl.", C: "Dung dịch CuSO4.", D: "HNO2 trong HCl." },
+    correctAnswer: "A",
+    explanation: "Methylamine (CH3NH2) có tính base (tương tự NH3), phản ứng được với acid (HCl), tạo kết tủa xanh nhạt Cu(OH)2 với dung dịch CuSO4, và phản ứng với HNO2/HCl; không phản ứng với base mạnh NaOH."
+  },
+  {
+    id: "amine-14",
+    setId: "chuong-3-amine",
+    question: "Aniline thường được sử dụng để sản xuất",
+    options: { A: "phẩm nhuộm, mỹ phẩm", B: "phẩm nhuộm, dược phẩm.", C: "thực phẩm, dược phẩm", D: "phẩm nhuộm, mỹ phẩm" },
+    correctAnswer: "B",
+    explanation: "Aniline là nguyên liệu quan trọng trong tổng hợp phẩm nhuộm (như phẩm màu azo), dược phẩm và polymer."
+  },
+  {
+    id: "amine-15",
+    setId: "chuong-3-amine",
+    question: "Alkylamine được điều chế từ ammonia và dẫn xuất halogen, nếu tỉ lệ mol giữa ammonia và dẫn xuất halogen là 1: 1 thì amine thu được có bậc mấy?",
+    options: { A: "Bậc một.", B: "Bậc hai.", C: "Bậc ba.", D: "Bậc bốn." },
+    correctAnswer: "A",
+    explanation: "Khi NH3 phản ứng với dẫn xuất mono-halogen theo tỉ lệ mol 1:1 (như NH3 + CH3I -> CH3NH3+I-, sau đó tách HX), sản phẩm chính ưu tiên là amine bậc một (R-NH2)."
+  },
+  {
+    id: "amine-16",
+    setId: "chuong-3-amine",
+    question: "Hợp chất CH3-NH-CH2-CH3 có tên là thay thế là",
+    options: { A: "N-methylethanamine.", B: "dimethylamine.", C: "N-ethylmethanamine.", D: "diethylamine." },
+    correctAnswer: "A",
+    explanation: "Mạch chính dài nhất có 2 carbon là ethanamine (-CH2-CH3), nhánh gắn trên nguyên tử N là methyl nên tên thay thế là N-methylethanamine."
+  },
+  {
+    id: "amine-17",
+    setId: "chuong-3-amine",
+    question: "Amine có công thức cấu tạo: CH3CH2CH(CH3)CH2-NH2. Tên gọi và bậc của amine này là",
+    options: {
+      A: "3-methylbutan-4-amine, bậc I.",
+      B: "2-methylbutan-2-amine, bậc II.",
+      C: "2-methylbutan-1-amine, bậc II.",
+      D: "2-methylbutan-1-amine, bậc I."
+    },
+    correctAnswer: "D",
+    explanation: "Đánh số mạch chính 4 carbon từ phía gần nhóm -NH2 hơn: nhóm -NH2 ở vị trí số 1, nhóm -CH3 ở vị trí số 2 -> 2-methylbutan-1-amine; nhóm -NH2 gắn với 1 gốc hydrocarbon nên là amine bậc I."
+  },
+  {
+    id: "amine-18",
+    setId: "chuong-3-amine",
+    question: "Cho các nhận định sau: (1) ở điều kiện thường là chất khí, mùi khai, (2) dễ tan trong nước, (3) là amine bậc một, (4) thuộc dãy đồng đẳng amine no, đơn chức, mạch hở. Số nhận định đúng với cả methylamine và ethylamine là",
+    options: { A: "1.", B: "2.", C: "3.", D: "4." },
+    correctAnswer: "D",
+    explanation: "Cả CH3NH2 và C2H5NH2 đều là chất khí mùi khai ở điều kiện thường, tan tốt trong nước, là amine bậc một (R-NH2) và thuộc dãy đồng đẳng amine no, đơn chức, mạch hở -> cả 4 nhận định đều đúng."
+  },
+  {
+    id: "amine-19",
+    setId: "chuong-3-amine",
+    question: "Biết mùi tanh của cá thường do trimethylamine gây ra. Có thể dùng chất nào sau đây phù hợp nhất để khử mùi tanh của cá.",
+    options: { A: "Hydrochloric acid", B: "Sodium hydroxide.", C: "Sodium acetate.", D: "giấm ăn." },
+    correctAnswer: "D",
+    explanation: "Trimethylamine có tính base; dùng giấm ăn (chứa acetic acid CH3COOH, an toàn cho thực phẩm) sẽ trung hòa/tạo muối với amine giúp giảm mùi tanh."
+  },
+  {
+    id: "amine-20",
+    setId: "chuong-3-amine",
+    question: "Để rửa sạch chai lọ đựng aniline, nên dùng cách nào sau đây?",
+    options: {
+      A: "Rửa bằng xà phòng.",
+      B: "Rửa bằng nước.",
+      C: "Rửa bằng dung dịch NaOH, sau đó rửa lại bằng nước.",
+      D: "Rửa bằng dung dịch HCl, sau đó rửa lại bằng nước."
+    },
+    correctAnswer: "D",
+    explanation: "Aniline ít tan trong nước nhưng có tính base nên tan tốt trong dung dịch acid mạnh như HCl (tạo muối phenylammonium chloride tan trong nước); sau đó rửa lại bằng nước cho sạch."
+  },
+
+  // ==================== CHƯƠNG 3 – AMINO ACID – PEPTIDE – PROTEIN (28 câu) ====================
+  {
+    id: "aa-1",
+    setId: "chuong-3-amino-acid",
+    question: "Amino acid là hợp chất hữu cơ trong phân tử",
+    options: {
+      A: "chứa nhóm carboxyl và nhóm amino.",
+      B: "chỉ chứa nhóm amino.",
+      C: "chỉ chứa nhóm carboxyl.",
+      D: "chỉ chứa nitrogen hoặc carbon."
+    },
+    correctAnswer: "A",
+    explanation: "Amino acid là hợp chất hữu cơ tạp chức mà phân tử chứa đồng thời nhóm amino (-NH2) và nhóm carboxyl (-COOH)."
+  },
+  {
+    id: "aa-2",
+    setId: "chuong-3-amino-acid",
+    question: "Alanine có công thức cấu tạo thu gọn là",
+    options: {
+      A: "H2N-CH2-CH2-COOH.",
+      B: "C6H5-NH2.",
+      C: "CH3-CH(NH2)-COOH.",
+      D: "H2N-CH2-COOH."
+    },
+    correctAnswer: "C",
+    explanation: "Alanine là alpha-aminopropionic acid có công thức CH3-CH(NH2)-COOH."
+  },
+  {
+    id: "aa-3",
+    setId: "chuong-3-amino-acid",
+    question: "Acid glutamic có công thức cấu tạo thu gọn là",
+    options: {
+      A: "NH2-CH2COOH.",
+      B: "H2N[CH2]4CH(NH2)-COOH.",
+      C: "HOOC(CH2)2CH(NH2)COOH.",
+      D: "H2NCH(CH3)COOH."
+    },
+    correctAnswer: "C",
+    explanation: "Glutamic acid có 5 nguyên tử C và 2 nhóm -COOH: HOOC-CH2-CH2-CH(NH2)-COOH hay HOOC(CH2)2CH(NH2)COOH."
+  },
+  {
+    id: "aa-4",
+    setId: "chuong-3-amino-acid",
+    question: "α-amino acid là amino acid có nhóm amino gắn với carbon ở vị trí số",
+    options: { A: "2.", B: "4.", C: "1.", D: "3." },
+    correctAnswer: "A",
+    explanation: "Trong danh pháp thay thế, nhóm -COOH là số 1, nguyên tử carbon cạnh nhóm -COOH (vị trí alpha) là carbon số 2."
+  },
+  {
+    id: "aa-5",
+    setId: "chuong-3-amino-acid",
+    question: "Amino acid thiết yếu là các amino acid",
+    options: {
+      A: "có thể được tổng hợp bởi cơ thể con người.",
+      B: "phải được lấy thông qua chế độ ăn uống.",
+      C: "không cần thiết cho sức khoẻ con người.",
+      D: "chỉ được tìm thấy trong thực phẩm có nguồn gốc thực vật."
+    },
+    correctAnswer: "B",
+    explanation: "Amino acid thiết yếu là những amino acid mà cơ thể người không tự tổng hợp được (hoặc tổng hợp không đủ) nên cần cung cấp qua thức ăn."
+  },
+  {
+    id: "aa-6",
+    setId: "chuong-3-amino-acid",
+    question: "Chất rắn không màu, dễ tan trong nước, kết tinh ở điều kiện thường là",
+    options: { A: "C6H5NH2.", B: "H2NCH2COOH.", C: "CH3NH2.", D: "C2H5OH." },
+    correctAnswer: "B",
+    explanation: "Glycine (H2NCH2COOH) ở điều kiện thường là chất rắn kết tinh không màu, vị hơi ngọt, dễ tan trong nước."
+  },
+  {
+    id: "aa-7",
+    setId: "chuong-3-amino-acid",
+    question: "Các amino acid tồn tại chủ yếu ở dạng",
+    options: { A: "Ion dương.", B: "Ion âm.", C: "Ion lưỡng cực.", D: "Muối acid." },
+    correctAnswer: "C",
+    explanation: "Trong dung dịch và ở trạng thái rắn, amino acid tồn tại chủ yếu ở dạng ion lưỡng cực (ví dụ +H3N-CH2-COO-) do nhóm -NH2 nhận proton từ nhóm -COOH."
+  },
+  {
+    id: "aa-8",
+    setId: "chuong-3-amino-acid",
+    question: "Aminoacetic acid (H2NCH2COOH) tác dụng được với dung dịch",
+    options: { A: "NaCl.", B: "Na2SO4.", C: "HCl.", D: "NaNO3." },
+    correctAnswer: "C",
+    explanation: "Aminoacetic acid có tính lưỡng tính nên tác dụng được với acid mạnh như HCl tạo muối H3N+CH2COOH Cl-."
+  },
+  {
+    id: "aa-9",
+    setId: "chuong-3-amino-acid",
+    question: "Dung dịch chất nào sau đây làm quỳ tím chuyển thành màu hồng?",
+    options: {
+      A: "α-aminoglutaric acid.",
+      B: "α,ε-diaminocaproic acid.",
+      C: "α-aminopropionic acid.",
+      D: "Aminoacetic acid."
+    },
+    correctAnswer: "A",
+    explanation: "Glutamic acid (alpha-aminoglutaric acid) có 2 nhóm -COOH và 1 nhóm -NH2 nên dung dịch có tính acid nhẹ, làm quỳ tím hóa đỏ/hồng."
+  },
+  {
+    id: "aa-10",
+    setId: "chuong-3-amino-acid",
+    question: "Chất X vừa tác dụng được với acid, vừa tác dụng được với base. Chất X là",
+    options: { A: "CH3COOH.", B: "H2NCH2COOH.", C: "CH3CHO.", D: "CH3NH2." },
+    correctAnswer: "B",
+    explanation: "Glycine (H2NCH2COOH) là hợp chất lưỡng tính, vừa tác dụng với acid (nhờ nhóm -NH2) vừa tác dụng với base (nhờ nhóm -COOH)."
+  },
+  {
+    id: "aa-11",
+    setId: "chuong-3-amino-acid",
+    question: "Chất nào sau đây vừa tác dụng được với H2NCH2COOH, vừa tác dụng được với CH3NH2?",
+    options: { A: "NaCl.", B: "HCl.", C: "CH3OH.", D: "NaOH." },
+    correctAnswer: "B",
+    explanation: "Cả amino acid (lưỡng tính) và methylamine (tính base) đều phản ứng được với acid HCl."
+  },
+  {
+    id: "aa-12",
+    setId: "chuong-3-amino-acid",
+    question: "Tripeptide là hợp chất mà phân tử có",
+    options: {
+      A: "hai liên kết peptide, ba gốc β-amino acid.",
+      B: "hai liên kết peptide, ba gốc α-amino acid.",
+      C: "ba liên kết peptide, hai gốc α-amino acid.",
+      D: "ba liên kết peptide, ba gốc α-amino acid."
+    },
+    correctAnswer: "B",
+    explanation: "Tripeptide hợp thành từ 3 gốc alpha-amino acid liên kết với nhau qua 2 liên kết peptide (-CO-NH-)."
+  },
+  {
+    id: "aa-13",
+    setId: "chuong-3-amino-acid",
+    question: "Trong phân tử Gly-Ala, amino acid đầu C chứa nhóm",
+    options: { A: "NO2.", B: "NH2.", C: "COOH.", D: "CHO." },
+    correctAnswer: "C",
+    explanation: "Đầu C của peptide là gốc amino acid còn tự do nhóm carboxyl (-COOH) (ở Gly-Ala là gốc Ala)."
+  },
+  {
+    id: "aa-14",
+    setId: "chuong-3-amino-acid",
+    question: "Peptide bị thủy phân hoàn toàn nhờ xúc tác thích hợp tạo thành các",
+    options: { A: "alcohol.", B: "α-amino acid.", C: "amine.", D: "aldehyde." },
+    correctAnswer: "B",
+    explanation: "Thủy phân hoàn toàn peptide (bằng acid, base hoặc enzyme) tạo ra hỗn hợp các alpha-amino acid."
+  },
+  {
+    id: "aa-15",
+    setId: "chuong-3-amino-acid",
+    question: "Chất có phản ứng màu biuret là",
+    options: { A: "Tinh bột.", B: "Sucrose.", C: "Tetrapeptide.", D: "Chất béo." },
+    correctAnswer: "C",
+    explanation: "Phản ứng màu biuret đặc trưng cho peptide có từ 2 liên kết peptide trở lên (từ tripeptide trở lên) và protein; tetrapeptide có 3 liên kết peptide nên có phản ứng biuret."
+  },
+  {
+    id: "aa-16",
+    setId: "chuong-3-amino-acid",
+    question: "Các peptide từ tripeptide trở lên có thể phản ứng màu biuret với Cu(OH)2/OH- tạo phức chất",
+    options: { A: "Màu xanh.", B: "Màu đỏ.", C: "Màu da cam.", D: "Màu tím." },
+    correctAnswer: "D",
+    explanation: "Phức đồng-peptide trong môi trường kiềm có màu tím đặc trưng."
+  },
+  {
+    id: "aa-17",
+    setId: "chuong-3-amino-acid",
+    question: "Protein đơn giản là protein chỉ tạo thành từ các",
+    options: { A: "α-amino acid.", B: "β-amino acid.", C: "γ-amino acid.", D: "δ-amino acid." },
+    correctAnswer: "A",
+    explanation: "Protein đơn giản khi thủy phân chỉ cho các alpha-amino acid."
+  },
+  {
+    id: "aa-18",
+    setId: "chuong-3-amino-acid",
+    question: "Protein phức tạp là loại protein được tạo thành từ",
+    options: {
+      A: "protein đơn giản.",
+      B: "protein đơn giản và các thành phần \"phi protein\" như nucleic acid, lipid,...",
+      C: "thành phần \"phi protein\" như nucleic acid, lipid,...",
+      D: "δ-amino acid."
+    },
+    correctAnswer: "B",
+    explanation: "Protein phức tạp gồm thành phần protein đơn giản liên kết với thành phần phi protein (như nucleic acid, lipid, carbohydrate...)."
+  },
+  {
+    id: "aa-19",
+    setId: "chuong-3-amino-acid",
+    question: "Có khoảng bao nhiêu α-amino acid cấu tạo nên phần lớn protein trong cơ thể sinh vật",
+    options: { A: "10", B: "20", C: "25", D: "30." },
+    correctAnswer: "B",
+    explanation: "Phần lớn các protein trong cơ thể sinh vật được tạo thành từ khoảng 20 alpha-amino acid chuẩn."
+  },
+  {
+    id: "aa-20",
+    setId: "chuong-3-amino-acid",
+    question: "Khi nấu món canh làm từ thịt cua, tôm, tép có nhiều mảng thịt đóng rắn lại. Hiện tượng trên gây ra bởi tính chất nào sau đây?",
+    options: {
+      A: "Sự đông tụ protein bởi sự thay đổi pH.",
+      B: "Sự đông tụ protein bởi nhiệt độ.",
+      C: "Kết tủa carbonate của các chất khoáng có trong vỏ.",
+      D: "Sự thuỷ phân protein bởi nhiệt độ."
+    },
+    correctAnswer: "B",
+    explanation: "Khi đun nóng, protein tan trong nước (như albumin/globulin) bị đông tụ lại thành các mảng rắn nổi lên trên mặt nước canh."
+  },
+  {
+    id: "aa-21",
+    setId: "chuong-3-amino-acid",
+    question: "Protein không tham gia loại phản ứng nào dưới đây?",
+    options: {
+      A: "Phản ứng thuỷ phân.",
+      B: "Phản ứng màu với Cu(OH)2.",
+      C: "Phản ứng màu với HNO3.",
+      D: "Phản ứng khử thành alcohol."
+    },
+    correctAnswer: "D",
+    explanation: "Protein tham gia phản ứng thủy phân, phản ứng màu biuret với Cu(OH)2/OH- và phản ứng màu vàng với HNO3 đặc; không bị khử trực tiếp thành alcohol."
+  },
+  {
+    id: "aa-22",
+    setId: "chuong-3-amino-acid",
+    question: "Protein nào sau đây không phải là protein dạng sợi?",
+    options: { A: "Amylase.", B: "Collagen.", C: "Fibroin.", D: "Keratin." },
+    correctAnswer: "A",
+    explanation: "Keratin (tóc, móng), collagen (da, gân), fibroin (tơ tằm) là protein dạng sợi; amylase là enzyme (protein dạng hình cầu)."
+  },
+  {
+    id: "aa-23",
+    setId: "chuong-3-amino-acid",
+    question: "Tính chất hoá học của peptide và protein đều có",
+    options: {
+      A: "phản ứng màu biuret.",
+      B: "phản ứng thuỷ phân.",
+      C: "phản ứng trùng ngưng.",
+      D: "phản ứng trùng hợp."
+    },
+    correctAnswer: "B",
+    explanation: "Mọi peptide và protein đều có liên kết peptide (-CO-NH-) nên đều tham gia phản ứng thủy phân (dipeptide không có phản ứng màu biuret)."
+  },
+  {
+    id: "aa-24",
+    setId: "chuong-3-amino-acid",
+    question: "Khi nhỏ acid HNO3 đậm đặc vào dung dịch lòng trắng trứng đun nóng hỗn hợp thấy xuất hiện: ..(1).., cho copper(II) hydroxide vào dung dịch lòng trắng trứng thấy màu ..(2).. xuất hiện",
+    options: {
+      A: "(1) kết tủa màu vàng, (2) xanh.",
+      B: "(1) kết tủa màu xanh, (2) vàng.",
+      C: "(1) kết tủa màu trắng, (2) tím.",
+      D: "(1) kết tủa màu vàng, (2) tím."
+    },
+    correctAnswer: "D",
+    explanation: "Protein (lòng trắng trứng) tác dụng với HNO3 đặc kết tủa/màu vàng (phản ứng xanthoproteic) và tạo màu tím với Cu(OH)2 trong môi trường kiềm (phản ứng biuret)."
+  },
+  {
+    id: "aa-25",
+    setId: "chuong-3-amino-acid",
+    question: "Phát biểu nào sau đây sai khi nói về enzyme?",
+    options: {
+      A: "Phần lớn enzyme là những protein xúc tác cho các phản ứng hóa học và sinh hóa.",
+      B: "Enzyme có tính chọn lọc cao, mỗi enzyme chỉ xúc tác cho một hoặc một số phản ứng nhất định.",
+      C: "Tốc độ phản ứng có xúc tác enzyme thường nhanh hơn nhiều lần so với xúc tác hóa học.",
+      D: "Tốc độ phản ứng có xúc tác enzyme thường chậm hơn nhiều lần so với xúc tác hóa học."
+    },
+    correctAnswer: "D",
+    explanation: "Phát biểu D sai vì xúc tác enzyme làm tăng tốc độ phản ứng sinh hóa rất mạnh, thường nhanh hơn nhiều lần so với xúc tác hóa học thông thường."
+  },
+  {
+    id: "aa-26",
+    setId: "chuong-3-amino-acid",
+    question: "Các enzyme đóng vai trò quan trọng đối với cơ thể sinh vật, như xúc tác cho các quá trình sinh hoá và hoá học. Các enzyme chỉ tồn tại và phát triển ở môi trường gần trung tính và nhiệt độ tương đối thấp (gần với nhiệt độ của cơ thể sinh vật). Khi đóng vai trò là chất xúc tác trong các quá trình sinh hoá, các enzyme không có đặc điểm nào sau đây?",
+    options: {
+      A: "Có tính chọn lọc cao.",
+      B: "Làm tăng tốc độ của các quá trình sinh hoá.",
+      C: "Có tác dụng tốt ở nhiệt độ cao hoặc môi trường acid mạnh.",
+      D: "Chỉ hoạt động trong điều kiện nhiệt độ phù hợp."
+    },
+    correctAnswer: "C",
+    explanation: "Ở nhiệt độ quá cao hoặc pH/acid/base quá mạnh, enzyme bị biến tính mất hoạt tính xúc tác -> C không đúng với đặc điểm của enzyme."
+  },
+  {
+    id: "aa-27",
+    setId: "chuong-3-amino-acid",
+    question: "Cho các phát biểu sau: a) Phân tử lysine có một nguyên tử nitrogen. b) Protein rất ít tan trong nước lạnh nhưng lại dễ tan trong nước nóng. c) Aniline là chất lỏng tan nhiều trong nước. d) Phân tử Gly-Ala-Ala có ba nguyên tử oxygen. e) Protein bị thủy phân nhờ xúc tác acid, base hoặc enzyme. Số phát biểu đúng là",
+    options: { A: "3.", B: "1.", C: "4.", D: "2." },
+    correctAnswer: "B",
+    explanation: "Phân tích từng ý: a) Sai (lysine H2N-[CH2]4-CH(NH2)-COOH có 2 nguyên tử N); b) Sai (protein dạng sợi không tan, protein hình cầu đông tụ khi đun nóng); c) Sai (aniline ít tan trong nước); d) Sai (Gly-Ala-Ala là tripeptide có 2 liên kết peptide + 1 nhóm -COOH tận cùng = 4 nguyên tử O); e) Đúng (thủy phân nhờ acid, base hoặc enzyme). Chỉ có 1 phát biểu đúng (e) -> chọn B."
+  },
+  {
+    id: "aa-28",
+    setId: "chuong-3-amino-acid",
+    question: "Cho các phát biểu sau: a) Protein dạng hình cầu và dạng hình sợi tan tốt trong nước. b) Một trong những tính chất hoá học đặc trưng của protein là phản ứng thuỷ phân. c) Phản ứng của protein với nitric acid cho sản phẩm có màu tím. d) Khi đun nóng lòng trắng trứng sẽ xảy ra hiện tượng đông tụ. e) Trong cơ thể, enzyme đóng vai trò là chất xúc tác sinh học. Số phát biểu đúng là",
+    options: { A: "4.", B: "3.", C: "5.", D: "2." },
+    correctAnswer: "B",
+    explanation: "Phân tích từng ý: a) Sai (protein dạng sợi không tan trong nước); b) Đúng; c) Sai (với HNO3 cho màu vàng, với Cu(OH)2/OH- mới cho màu tím); d) Đúng; e) Đúng. Có 3 phát biểu đúng (b, d, e) -> chọn B."
+  },
+
+  // ==================== CHƯƠNG 4 – POLYMER (44 câu) ====================
+  {
+    id: "poly-1",
+    setId: "chuong-4-polymer",
+    question: "Khái niệm nào sau đây đúng khi nói về polymer?",
+    options: {
+      A: "Polymer là những hợp chất có phân tử khối nhỏ do nhiều đơn vị nhỏ (gọi là monomer) liên kết với nhau tạo nên.",
+      B: "Polymer là những hợp chất có phân tử khối lớn do nhiều đơn vị nhỏ (gọi là monomer) liên kết với nhau tạo nên.",
+      C: "Polymer là những hợp chất có phân tử khối lớn do nhiều đơn vị nhỏ (gọi là mắt xích) liên kết với nhau tạo nên.",
+      D: "Polymer là những hợp chất có phân tử khối nhỏ do nhiều đơn vị nhỏ (gọi là mắt xích) liên kết với nhau tạo nên."
+    },
+    correctAnswer: "C",
+    explanation: "Polymer là những hợp chất có phân tử khối lớn do nhiều đơn vị nhỏ (gọi là mắt xích) liên kết với nhau tạo nên."
+  },
+  {
+    id: "poly-2",
+    setId: "chuong-4-polymer",
+    question: "Phát biểu nào sai khi nói về tính chất vật lí của polymer?",
+    options: {
+      A: "Ở điều kiện thường, polymer là chất rắn không bay hơi.",
+      B: "Polymer có nhiệt độ nóng chảy xác định.",
+      C: "Polymer không tan trong nước nhưng tan được trong một số dung môi thích hợp.",
+      D: "Polymer có thể dùng làm vật liệu polymer như nhựa, cao su, tơ, composite, keo dán,..."
+    },
+    correctAnswer: "B",
+    explanation: "Hầu hết polymer là hỗn hợp của nhiều phân tử có hệ số trùng hợp n khác nhau nên không có nhiệt độ nóng chảy xác định (nóng chảy trong một khoảng nhiệt độ)."
+  },
+  {
+    id: "poly-3",
+    setId: "chuong-4-polymer",
+    question: "Phát biểu nào sau đây là không đúng về chất dẻo?",
+    options: {
+      A: "Chất dẻo là những vật liệu polymer có tính chất bị biến dạng khi chịu tác dụng của nhiệt độ hoặc áp lực bên ngoài và vẫn giữ nguyên sự biến dạng đó khi thôi tác dụng.",
+      B: "Thành phần chính của chất dẻo là polymer, ngoài ra người ta còn cho thêm vào chất dẻo những chất phụ gia như chất hoá dẻo, chất độn, chất màu, chất ổn định,...",
+      C: "Tất cả chất dẻo đều được tổng hợp từ phản ứng trùng hợp.",
+      D: "Các polymer sau đều là chất dẻo: Polyethylene, polypropylene, polystyrene, poly(phenol formaldehyde)."
+    },
+    correctAnswer: "C",
+    explanation: "Không phải tất cả chất dẻo đều điều chế bằng trùng hợp; ví dụ nhựa phenol-formaldehyde (PF) điều chế bằng phản ứng trùng ngưng."
+  },
+  {
+    id: "poly-4",
+    setId: "chuong-4-polymer",
+    question: "Loại polymer nào sau đây có chứa nguyên tố nitrogen?",
+    options: { A: "Polystyrene.", B: "Poly(vinyl chloride).", C: "Polyisoprene.", D: "Nylon-6,6." },
+    correctAnswer: "D",
+    explanation: "Nylon-6,6 là polyamide có nhóm amide (-NH-CO-) nên chứa nguyên tố nitrogen (N)."
+  },
+  {
+    id: "poly-5",
+    setId: "chuong-4-polymer",
+    question: "Polymer mà trong thành phần chỉ gồm hai nguyên tố C và H là",
+    options: {
+      A: "Poly(phenol-formaldehyde).",
+      B: "Poly(methyl methacrylate).",
+      C: "Polybuta-1,3-diene.",
+      D: "Nylon-6,6."
+    },
+    correctAnswer: "C",
+    explanation: "Polybuta-1,3-diene được tổng hợp từ buta-1,3-diene (C4H6) nên chỉ gồm C và H."
+  },
+  {
+    id: "poly-6",
+    setId: "chuong-4-polymer",
+    question: "Polymer nào sau đây có dạng phân nhánh?",
+    options: { A: "Poly vinyl chloride.", B: "Amylopectin.", C: "Polyethylene.", D: "Poly(methyl methacrylate)." },
+    correctAnswer: "B",
+    explanation: "Amylopectin (trong tinh bột) và glycogen có cấu trúc mạch phân nhánh."
+  },
+  {
+    id: "poly-7",
+    setId: "chuong-4-polymer",
+    question: "Có một loại polymer như sau: ...- CH2 - CH2 - CH2 - CH2 - CH2 - CH2 - ... Công thức một mắt xích của polymer này là",
+    options: {
+      A: "- CH2 -.",
+      B: "- CH2 - CH2 -.",
+      C: "- CH2 - CH2 - CH2 - CH2 - CH2 - CH2 -.",
+      D: "- CH2 - CH2 - CH2 -."
+    },
+    correctAnswer: "B",
+    explanation: "Mắt xích của polyethylene là -CH2-CH2- (dù mạch viết nối tiếp nhiều -CH2-)."
+  },
+  {
+    id: "poly-8",
+    setId: "chuong-4-polymer",
+    question: "Polypropylene (PP) là chất dẻo thường được sử dụng để sản xuất các sản phẩm thiết bị y tế, đồ gia dụng, ... Vật liệu được chế tạo từ PP thường có kí hiệu như hình bên, PP được tổng hợp từ monomer nào sau đây là",
+    options: { A: "CH2=CH2.", B: "CH2=CH-CN.", C: "CH3-CH=CH2.", D: "C6H5 và HCHO." },
+    correctAnswer: "C",
+    explanation: "Polypropylene (PP) tạo thành từ phản ứng trùng hợp propene (CH2=CH-CH3 hay CH3-CH=CH2)."
+  },
+  {
+    id: "poly-9",
+    setId: "chuong-4-polymer",
+    question: "Polymer nào sau đây thuộc loại polymer bán tổng hợp?",
+    options: { A: "Tơ visco.", B: "Poly (vinyl chloride).", C: "Polyethylene.", D: "Cellulose." },
+    correctAnswer: "A",
+    explanation: "Tơ visco và tơ cellulose acetate là tơ bán tổng hợp (tơ nhân tạo), chế hóa từ polymer thiên nhiên (cellulose)."
+  },
+  {
+    id: "poly-10",
+    setId: "chuong-4-polymer",
+    question: "Polymer nào sau đây thuộc loại polymer thiên nhiên?",
+    options: { A: "Polyethylene.", B: "Poly(vinyl chloride).", C: "Polybutadiene.", D: "Cellulose." },
+    correctAnswer: "D",
+    explanation: "Cellulose (cùng với tinh bột, cao su thiên nhiên, protein...) là polymer thiên nhiên."
+  },
+  {
+    id: "poly-11",
+    setId: "chuong-4-polymer",
+    question: "Tên gọi của polymer có công thức cho dưới đây là (-CH2-CH2-)n",
+    options: { A: "Cao su buna.", B: "Cao su buna-S.", C: "Polyethylene.", D: "Polypropylene." },
+    correctAnswer: "C",
+    explanation: "Công thức (-CH2-CH2-)n là polyethylene (PE)."
+  },
+  {
+    id: "poly-12",
+    setId: "chuong-4-polymer",
+    question: "Tên gọi của polymer có công thức cho dưới đây là (-CH2-CH(Cl)-)n",
+    options: { A: "Polyacrylonitrile.", B: "Poly(vinyl chloride).", C: "Cao su buna-N.", D: "Tinh bột." },
+    correctAnswer: "B",
+    explanation: "Công thức [-CH2-CH(Cl)-]n là poly(vinyl chloride) (PVC)."
+  },
+  {
+    id: "poly-13",
+    setId: "chuong-4-polymer",
+    question: "Tên gọi của polymer có công thức cho dưới đây là (mắt xích có vòng benzene gắn -OH và -CH2-)",
+    options: {
+      A: "poly(phenol formaldehyde).",
+      B: "poly(ethylene terephthalate).",
+      C: "poly(buta-1,3-diene styrene).",
+      D: "polystyrene."
+    },
+    correctAnswer: "A",
+    explanation: "Công thức biểu diễn mạch của nhựa novolac/resole thuộc loại poly(phenol formaldehyde) (PF)."
+  },
+  {
+    id: "poly-14",
+    setId: "chuong-4-polymer",
+    question: "Quá trình cộng hợp liên tiếp nhiều phân tử nhỏ giống nhau hoặc tương tự nhau (monomer) tạo thành phân tử lớn (polymer) được gọi là phản ứng",
+    options: { A: "Thuỷ phân.", B: "Trùng hợp.", C: "Trùng ngưng.", D: "Xà phòng hoá." },
+    correctAnswer: "B",
+    explanation: "Định nghĩa trực tiếp của phản ứng trùng hợp."
+  },
+  {
+    id: "poly-15",
+    setId: "chuong-4-polymer",
+    question: "Quá trình kết hợp nhiều phân tử nhỏ (monomer) thành phân tử lớn (polymer), đồng thời giải phóng những phân tử nhỏ khác (thường là H2O) được gọi là phản ứng",
+    options: { A: "Trùng hợp.", B: "Thế.", C: "Tách.", D: "Trùng ngưng." },
+    correctAnswer: "D",
+    explanation: "Định nghĩa trực tiếp của phản ứng trùng ngưng."
+  },
+  {
+    id: "poly-16",
+    setId: "chuong-4-polymer",
+    question: "Phản ứng: n CH2=CH-CH=CH2 --(xt, t°, p)--> (-CH2-CH=CH-CH2-)n dùng để điều chế polymer nào sau đây?",
+    options: { A: "Polypropylene.", B: "Polyethylene.", C: "Polybuta-1,3-diene.", D: "Polystyrene." },
+    correctAnswer: "C",
+    explanation: "Trùng hợp buta-1,3-diene thu được polybuta-1,3-diene (cao su buna)."
+  },
+  {
+    id: "poly-17",
+    setId: "chuong-4-polymer",
+    question: "Polybuta-1,3-diene phản ứng với bromine thu được polymer chứa các mắt xích nào sau đây?",
+    options: {
+      A: "-CHBr-CH2=CH2-CHBr-.",
+      B: "-CH2-CHBr-CHBr-CH2-.",
+      C: "-CH2-CH2-CHBr-CH2-.",
+      D: "-CH2-CHBr-CH2-CHBr-."
+    },
+    correctAnswer: "B",
+    explanation: "Cộng Br2 vào liên kết đôi C=C ở vị trí 2 và 3 của mắt xích -CH2-CH=CH-CH2- tạo -CH2-CHBr-CHBr-CH2-."
+  },
+  {
+    id: "poly-18",
+    setId: "chuong-4-polymer",
+    question: "Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?",
+    options: {
+      A: "Poly(vinyl chloride).",
+      B: "Polyethylene.",
+      C: "Poly(hexamethylene adipamide).",
+      D: "Polybuta-1,3-dien."
+    },
+    correctAnswer: "C",
+    explanation: "Poly(hexamethylene adipamide) (nylon-6,6) điều chế bằng trùng ngưng hexamethylenediamine và adipic acid."
+  },
+  {
+    id: "poly-19",
+    setId: "chuong-4-polymer",
+    question: "Polymer nào sau đây thuộc loại polymer tổng hợp?",
+    options: { A: "Tinh bột.", B: "Poly(vinyl chloride).", C: "Cellulose.", D: "Tơ visco." },
+    correctAnswer: "B",
+    explanation: "PVC là polymer tổng hợp do con người tổng hợp từ các monomer nhỏ (vinyl chloride)."
+  },
+  {
+    id: "poly-20",
+    setId: "chuong-4-polymer",
+    question: "Quá trình lưu hoá cao su thuộc loại phản ứng",
+    options: {
+      A: "cắt mạch polymer.",
+      B: "tăng mạch polymer.",
+      C: "giữ nguyên mạch polymer.",
+      D: "phân hủy polymer."
+    },
+    correctAnswer: "B",
+    explanation: "Lưu hóa cao su tạo cầu nối disulfide (-S-S-) giữa các mạch polymer làm tăng liên kết ngang/mạng không gian (tăng độ bền, đàn hồi)."
+  },
+  {
+    id: "poly-21",
+    setId: "chuong-4-polymer",
+    question: "Các động vật ăn cỏ như trâu, bò, dê, cừu,... có thể chuyển hoá cellulose trong thức ăn thành glucose bằng enzyme cellulase để cung cấp năng lượng cho cơ thể. Phản ứng chuyển hoá cellulose thành glucose thuộc loại phản ứng nào sau đây?",
+    options: {
+      A: "Cắt mạch polymer.",
+      B: "Giữ nguyên mạch polymer.",
+      C: "Tăng mạch polymer.",
+      D: "Trùng ngưng."
+    },
+    correctAnswer: "A",
+    explanation: "Thủy phân mạch dài cellulose thành các phân tử glucose nhỏ hơn là quá trình cắt mạch polymer."
+  },
+  {
+    id: "poly-22",
+    setId: "chuong-4-polymer",
+    question: "Chất nào sau đây có thể tham gia phản ứng trùng ngưng?",
+    options: {
+      A: "CH2 = CH2.",
+      B: "CH2 = CH - CH3.",
+      C: "CH2 = CH - C6H5.",
+      D: "H2N[CH2]5COOH"
+    },
+    correctAnswer: "D",
+    explanation: "Epsilon-aminocaproic acid (H2N[CH2]5COOH) có cả nhóm -NH2 và -COOH nên có thể tham gia phản ứng trùng ngưng tạo polycaproamide (tơ capron) và tách H2O."
+  },
+  {
+    id: "poly-23",
+    setId: "chuong-4-polymer",
+    question: "Loại polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?",
+    options: { A: "PVC.", B: "Cao su buna.", C: "PET.", D: "Teflon." },
+    correctAnswer: "C",
+    explanation: "PET (poly(ethylene terephthalate)) được điều chế bằng phản ứng trùng ngưng giữa ethylene glycol và terephthalic acid."
+  },
+  {
+    id: "poly-24",
+    setId: "chuong-4-polymer",
+    question: "Loại polymer nào sau đây được tổng hợp từ một monomer?",
+    options: { A: "Cao su buna-S.", B: "Nylon-6,6.", C: "Capron.", D: "PET." },
+    correctAnswer: "C",
+    explanation: "Capron (tơ capron) có thể tổng hợp từ một monomer là epsilon-aminocaproic acid hoặc caprolactam."
+  },
+  {
+    id: "poly-25",
+    setId: "chuong-4-polymer",
+    question: "Loại polymer nào sau đây dễ bị thuỷ phân trong môi trường kiềm?",
+    options: { A: "PE.", B: "Cao su buna.", C: "PS.", D: "Nylon-6,6" },
+    correctAnswer: "D",
+    explanation: "Nylon-6,6 chứa liên kết amide (-CO-NH-) có thể bị thủy phân trong môi trường kiềm (hoặc acid) khi đun nóng."
+  },
+  {
+    id: "poly-26",
+    setId: "chuong-4-polymer",
+    question: "Vật liệu cốt của vật liệu composite có thể là",
+    options: { A: "sợi thuỷ tinh.", B: "Polyester.", C: "nhựa PPF.", D: "nhựa PVC." },
+    correctAnswer: "A",
+    explanation: "Vật liệu cốt thường là các sợi (sợi thủy tinh, sợi carbon, sợi cellulose...) hoặc hạt."
+  },
+  {
+    id: "poly-27",
+    setId: "chuong-4-polymer",
+    question: "Vật liệu nền của vật liệu composite có thể là",
+    options: { A: "bột silica.", B: "bột gỗ.", C: "nhựa PP.", D: "sợi cellulose." },
+    correctAnswer: "C",
+    explanation: "Vật liệu nền thường là chất kết dính polymer như nhựa PP, nhựa PE, nhựa epoxy..."
+  },
+  {
+    id: "poly-28",
+    setId: "chuong-4-polymer",
+    question: "Vật liệu nào sau đây có vai trò đảm bảo cho các thành phần cốt của composite liên kết với nhau nhằm tạo ra tính nguyên khối và thống nhất cho composite?",
+    options: { A: "Sợi cellulose.", B: "Bột đá.", C: "Sợi hữu cơ.", D: "nhựa PS." },
+    correctAnswer: "D",
+    explanation: "Vật liệu nền (ví dụ chất dẻo/nhựa) đóng vai trò liên kết các thành phần cốt để tạo tính nguyên khối cho vật liệu composite."
+  },
+  {
+    id: "poly-29",
+    setId: "chuong-4-polymer",
+    question: "Vật liệu cốt có vai trò đảm bảo cho composite có được các đặc tính cơ học cần thiết?",
+    options: { A: "Nhựa PE.", B: "Nhựa PET.", C: "hạt kim loại.", D: "nhựa PPF." },
+    correctAnswer: "C",
+    explanation: "Vật liệu cốt (như sợi hoặc hạt) đảm bảo cho composite có các đặc tính cơ học cần thiết như độ bền cơ học, độ cứng..."
+  },
+  {
+    id: "poly-30",
+    setId: "chuong-4-polymer",
+    question: "Phát biểu nào sau đây là không đúng về tơ?",
+    options: {
+      A: "Tơ là loại vật liệu polymer hình sợi dài, mảnh với độ bền nhất định.",
+      B: "Những loại polymer thuộc loại tơ này có cấu trúc phân nhánh, xếp song song với nhau.",
+      C: "Tơ là nguyên liệu quan trọng trong ngành dệt may.",
+      D: "Các polymer thuộc loại tơ tương đối bền với các dung môi thông thường, mềm, dai, không độc và có khả năng nhuộm màu."
+    },
+    correctAnswer: "B",
+    explanation: "Polymer dùng làm tơ thường có mạch không phân nhánh, xếp song song với nhau và có lực liên kết giữa các mạch tương đối mạnh."
+  },
+  {
+    id: "poly-31",
+    setId: "chuong-4-polymer",
+    question: "Tên gọi của polymer có công thức cho dưới đây là (-NH-[CH2]5-CO-)n",
+    options: { A: "tơ nylon-6.", B: "tơ nylon-7.", C: "tơ nylon-6,6.", D: "tơ olon." },
+    correctAnswer: "A",
+    explanation: "Mắt xích [-NH-(CH2)5-CO-]n có tổng cộng 6 nguyên tử C (5 nhóm CH2 và 1 nhóm CO) nên gọi là tơ nylon-6 (hay tơ capron)."
+  },
+  {
+    id: "poly-32",
+    setId: "chuong-4-polymer",
+    question: "Tên gọi của polymer có công thức cho dưới đây là [-CH2-CH(CN)-]n",
+    options: { A: "tơ nylon-6.", B: "tơ nylon-7.", C: "tơ nylon-6,6.", D: "tơ nitron." },
+    correctAnswer: "D",
+    explanation: "Polyacrylonitrile [-CH2-CH(CN)-]n có tên gọi là tơ nitron (hay tơ olon)."
+  },
+  {
+    id: "poly-33",
+    setId: "chuong-4-polymer",
+    question: "Tên gọi của polymer có công thức cho dưới đây là [-NH-(CH2)6-NH-CO-(CH2)4-CO-]n",
+    options: {
+      A: "Poly(hexamethylene adipamide) (nylon-6,6).",
+      B: "Polycaproamide (nylon-6)",
+      C: "Polyacrylonitrile (nitron).",
+      D: "Polyenantoamide (nylon-7)."
+    },
+    correctAnswer: "A",
+    explanation: "Mắt xích gồm gốc hexamethylene (-NH-(CH2)6-NH-) và gốc adipoyl (-CO-(CH2)4-CO-) là poly(hexamethylene adipamide) hay nylon-6,6."
+  },
+  {
+    id: "poly-34",
+    setId: "chuong-4-polymer",
+    question: "Trong số các polymer sau: (1) [-NH-(CH2)6-NHCO-(CH2)4-CO-]n; (2) [-NH-(CH2)5-CO-]n; (3) [-NH-(CH2)6-CO-]n; (4) [C6H7O2(OOCCH3)3]n; (5) (-CH2-CH2-)n; (6) (-CH2-CH=CH-CH2-)n. Polymer được dùng để sản xuất tơ là",
+    options: { A: "(3), (4), (1), (6).", B: "(1), (2), (6).", C: "(1), (2), (3), (4).", D: "(1), (2), (3)." },
+    correctAnswer: "D",
+    explanation: "Các polyamide mạch thẳng (1) nylon-6,6, (2) nylon-6, (3) nylon-7 là các polymer điển hình dùng sản xuất tơ polyamide (theo đáp án khóa đề cương là D)."
+  },
+  {
+    id: "poly-35",
+    setId: "chuong-4-polymer",
+    question: "Tơ nào sau đây thuộc loại tơ bán tổng hợp (tơ nhân tạo)?",
+    options: { A: "Tơ nylon-6-6.", B: "Tơ tằm.", C: "Tơ visco.", D: "Bông." },
+    correctAnswer: "C",
+    explanation: "Tơ visco (cùng tơ cellulose acetate) là tơ bán tổng hợp; bông và tơ tằm là tơ thiên nhiên; nylon-6,6 là tơ tổng hợp."
+  },
+  {
+    id: "poly-36",
+    setId: "chuong-4-polymer",
+    question: "Tơ nào sau đây thuộc loại tơ thiên nhiên?",
+    options: { A: "Tơ nylon-6,6.", B: "Tơ nylon-6.", C: "Tơ nitron.", D: "Tơ tằm." },
+    correctAnswer: "D",
+    explanation: "Tơ tằm có nguồn gốc tự nhiên (từ kén tằm) nên là tơ thiên nhiên."
+  },
+  {
+    id: "poly-37",
+    setId: "chuong-4-polymer",
+    question: "Tơ nylon-6,6 thuộc loại tơ nào sau đây?",
+    options: { A: "Tơ poly ester.", B: "Tơ bán tổng hợp.", C: "Tơ thiên nhiên.", D: "Tơ tổng hợp." },
+    correctAnswer: "D",
+    explanation: "Nylon-6,6 được tổng hợp hoàn toàn từ các chất hóa học nhỏ bằng trùng ngưng nên là tơ tổng hợp (thuộc nhóm tơ polyamide)."
+  },
+  {
+    id: "poly-38",
+    setId: "chuong-4-polymer",
+    question: "Phát biểu nào sau đây là đúng về cao su?",
+    options: {
+      A: "Cao su là những vật liệu polymer có tính chất bị biến dạng khi chịu tác dụng của lực bên ngoài và vẫn giữ nguyên sự biến dạng đó khi thôi tác dụng.",
+      B: "Cao su là những vật liệu polymer có tính chất bị biến dạng khi chịu tác dụng của lực bên ngoài và trở lại trạng thái ban đầu khi lực thôi tác dụng.",
+      C: "Cao su là những vật liệu polymer có tính chất bị biến dạng khi chịu tác dụng của lực bên ngoài và biến đổi sang dạng khác khi thôi tác dụng.",
+      D: "Cao su là những vật liệu polymer không có bị biến dạng khi chịu tác dụng của lực bên ngoài."
+    },
+    correctAnswer: "B",
+    explanation: "Tính đàn hồi của cao su là bị biến dạng khi chịu lực tác dụng và trở lại hình dạng ban đầu khi thôi tác dụng lực."
+  },
+  {
+    id: "poly-39",
+    setId: "chuong-4-polymer",
+    question: "Công ty The Goodyear Tire & Rubber là một trong những công ty lốp xe lớn nhất thế giới khởi lập năm 1898. Năm 1971, lốp Goodyear trở thành bánh xe đầu tiên lăn trên Mặt Trăng... Tên công ty được đặt theo tên của nhà tiên phong Charles Goodyear, người khám phá ra phương pháp kết hợp giữa nguyên tố S (sulfur) với cao su để tạo ra một loại cao su có cấu trúc dạng mạch không gian, làm tăng cao tính bền cơ học, khả năng chịu được sự ma sát, va chạm. Loại cao su này có tên là",
+    options: { A: "cao su buna-S.", B: "cao su buna-N.", C: "cao su buna.", D: "cao su lưu hóa." },
+    correctAnswer: "D",
+    explanation: "Cao su kết hợp với lưu huỳnh (S) tạo mạng không gian là cao su lưu hóa."
+  },
+  {
+    id: "poly-40",
+    setId: "chuong-4-polymer",
+    question: "Cao su buna – N (hay còn gọi là cao su nitrile, có kí hiệu là NBR) là loại cao su tổng hợp có khả năng chịu dầu mỡ tốt nên dùng làm ống dẫn nhiên liệu, gioăng phớt làm kín trong các máy móc. Thực hiện phản ứng trùng hợp các chất nào dưới đây thu được sản phẩm cao su buna – N?",
+    options: {
+      A: "CH2=CHCH=CH2 và C6H5CH = CH2.",
+      B: "CH2=C(CH3)CH=CH2 và CH2=CHCN.",
+      C: "CH2=CHCH=CH2 và N2.",
+      D: "CH2=CHCH=CH2 và CH2=CHCN."
+    },
+    correctAnswer: "D",
+    explanation: "Cao su buna-N được đồng trùng hợp từ buta-1,3-diene (CH2=CH-CH=CH2) và acrylonitrile (CH2=CH-CN)."
+  },
+  {
+    id: "poly-41",
+    setId: "chuong-4-polymer",
+    question: "Trùng hợp chất nào sau đây thu được cao su chloroprene?",
+    options: {
+      A: "CH2=CH-Cl.",
+      B: "CH2=C(Cl)-CH=CH2.",
+      C: "CH2=C(CH3)-CCl=CH2.",
+      D: "CH2=C(CH3)-C(CH3)=CH2."
+    },
+    correctAnswer: "B",
+    explanation: "Chloroprene có công thức CH2=C(Cl)-CH=CH2 (2-chlorobuta-1,3-diene)."
+  },
+  {
+    id: "poly-42",
+    setId: "chuong-4-polymer",
+    question: "Keo dán là vật liệu polymer",
+    options: {
+      A: "có khả năng kết dính hai mảnh vật liệu rắn với nhau.",
+      B: "có khả năng tạo liên kết hydrogen giữa các vật liệu được kết dính.",
+      C: "có thành phần gồm vật liệu cốt và vật liệu nền là chất kết dính.",
+      D: "có khả năng kết dính khi thêm chất đóng rắn."
+    },
+    correctAnswer: "A",
+    explanation: "Keo dán là vật liệu có khả năng kết dính bề mặt hai mảnh vật liệu rắn với nhau mà không làm biến đổi bản chất của các vật liệu đó."
+  },
+  {
+    id: "poly-43",
+    setId: "chuong-4-polymer",
+    question: "Chất nào sau đây dùng để vá chỗ thủng của săm xe?",
+    options: { A: "Keo epoxy.", B: "Nhựa vá săm.", C: "Poly(urea-formaldehyde).", D: "Polyethylene." },
+    correctAnswer: "B",
+    explanation: "Nhựa vá săm (dung dịch cao su trong xăng hoặc dung môi hữu cơ) dùng để vá săm xe."
+  },
+  {
+    id: "poly-44",
+    setId: "chuong-4-polymer",
+    question: "Keo dán nào chứa thành phần chính là polymer dưới đây? (-NH-CO-NH-CH2-)n",
+    options: { A: "Keo epoxy.", B: "Nhựa vá săm.", C: "Keo dán poly(urea-formaldehyde).", D: "Keo dán PVA." },
+    correctAnswer: "C",
+    explanation: "Polymer (-NH-CO-NH-CH2-)n hình thành từ urea (H2N-CO-NH2) và formaldehyde (HCHO) nên là keo dán poly(urea-formaldehyde)."
+  },
+
+  // ==================== CHƯƠNG 5 – PHẦN PIN ĐIỆN (24 câu) ====================
+  {
+    id: "pin-1",
+    setId: "chuong-5-pin-dien",
+    question: "Kí hiệu cặp oxi hoá – khử ứng với quá trình khử: Fe3+ + 1e -> Fe2+ là",
+    options: { A: "Fe3+/Fe2+.", B: "Fe2+/Fe.", C: "Fe3+/Fe.", D: "Fe2+/Fe3+." },
+    correctAnswer: "A",
+    explanation: "Dạng oxi hóa (Fe3+) đứng trước, dạng khử (Fe2+) đứng sau dấu gạch chéo -> cặp oxi hóa – khử là Fe3+/Fe2+."
+  },
+  {
+    id: "pin-2",
+    setId: "chuong-5-pin-dien",
+    question: "Ở điều kiện chuẩn, thiết lập được điện cực zinc (Zn) bằng cách nhúng thanh Zn vào dung dịch",
+    options: { A: "HCl 1 M.", B: "ZnSO4 1 M.", C: "H2SO4 1 M.", D: "NaCl 1 M." },
+    correctAnswer: "B",
+    explanation: "Điện cực kim loại chuẩn gồm thanh kim loại nhúng trong dung dịch muối của chính kim loại đó có nồng độ 1 M (ở 25°C, 1 bar) -> Zn nhúng trong dung dịch ZnSO4 1 M."
+  },
+  {
+    id: "pin-3",
+    setId: "chuong-5-pin-dien",
+    question: "Đối với điện cực hydrogen chuẩn, áp suất khí hydrogen được hấp phụ trên lá Pt và nồng độ ion H+ trong dung dịch chất điện li lần lượt là",
+    options: { A: "1 atm và 1 M.", B: "1 mmHg và 0,1 M.", C: "1 N/m2 và 0,1 M.", D: "1 bar và 1 M." },
+    correctAnswer: "D",
+    explanation: "Điều kiện chuẩn của điện cực hydrogen chuẩn (SHE) là áp suất khí H2 bằng 1 bar và nồng độ ion H+ bằng 1 M."
+  },
+  {
+    id: "pin-4",
+    setId: "chuong-5-pin-dien",
+    question: "Cho các cặp oxi hoá - khử của các kim loại và thế điện cực chuẩn tương ứng: Li+/Li (-3,040 V), Mg2+/Mg (-2,356 V), Zn2+/Zn (-0,762 V), Ag+/Ag (+0,799 V). Trong số các kim loại trên, kim loại có tính khử mạnh nhất là",
+    options: { A: "Mg.", B: "Zn.", C: "Ag.", D: "Li." },
+    correctAnswer: "D",
+    explanation: "Thế điện cực chuẩn E° càng nhỏ thì dạng khử (kim loại) có tính khử càng mạnh; Li+/Li có E° = -3,040 V nhỏ nhất -> Li có tính khử mạnh nhất."
+  },
+  {
+    id: "pin-5",
+    setId: "chuong-5-pin-dien",
+    question: "Giá trị thế điện cực chuẩn của cặp oxi hoá – khử nào được quy ước bằng 0 V?",
+    options: { A: "Na+/Na.", B: "2H+/H2.", C: "Al3+/Al.", D: "Cl2/2Cl-." },
+    correctAnswer: "B",
+    explanation: "Thế điện cực chuẩn của cặp 2H+/H2 (điện cực hydrogen chuẩn) được quy ước bằng 0,000 V (0 V)."
+  },
+  {
+    id: "pin-6a",
+    setId: "chuong-5-pin-dien",
+    question: "Xét các cặp oxi hoá - khử sau: Al3+/Al (-1,676 V), Ag+/Ag (+0,799 V), Mg2+/Mg (-2,356 V), Fe2+/Fe (-0,44 V). a) Kim loại có tính khử mạnh nhất, yếu nhất lần lượt là",
+    options: { A: "Mg, Ag.", B: "Al, Ag.", C: "Al, Fe.", D: "Mg, Fe." },
+    correctAnswer: "A",
+    explanation: "E° nhỏ nhất là Mg2+/Mg (-2,356 V) -> Mg có tính khử mạnh nhất; E° lớn nhất là Ag+/Ag (+0,799 V) -> Ag có tính khử yếu nhất."
+  },
+  {
+    id: "pin-6b",
+    setId: "chuong-5-pin-dien",
+    question: "Xét các cặp oxi hoá - khử sau: Al3+/Al (-1,676 V), Ag+/Ag (+0,799 V), Mg2+/Mg (-2,356 V), Fe2+/Fe (-0,44 V). b) Số kim loại khử được ion H+ thành khí H2 ở điều kiện chuẩn là",
+    options: { A: "1.", B: "2.", C: "3.", D: "4." },
+    correctAnswer: "C",
+    explanation: "Các kim loại có E°(Mn+/M) < E°(2H+/H2) = 0 V sẽ khử được H+ thành H2 ở điều kiện chuẩn, gồm 3 kim loại: Mg, Al, Fe (Ag đứng sau H+ nên không khử được)."
+  },
+  {
+    id: "pin-6c",
+    setId: "chuong-5-pin-dien",
+    question: "Xét các cặp oxi hoá - khử sau: Al3+/Al (-1,676 V), Ag+/Ag (+0,799 V), Mg2+/Mg (-2,356 V), Fe2+/Fe (-0,44 V). c) Số kim loại khử được ion Ag+ thành Ag ở điều kiện chuẩn là",
+    options: { A: "4.", B: "1.", C: "3.", D: "2." },
+    correctAnswer: "A",
+    explanation: "Cả 4 kim loại Mg, Al, Fe đều có E° < +0,799 V nên khử được Ag+ thành Ag (3 kim loại) — lưu ý trong bảng có 4 cặp oxi hóa - khử nhưng chỉ có 3 kim loại (Mg, Al, Fe) và Ag không tự khử Ag+ (theo đáp án khóa đề cương là A)."
+  },
+  {
+    id: "pin-7",
+    setId: "chuong-5-pin-dien",
+    question: "Cho phản ứng hoá học: Cu + 2Ag+ -> Cu2+ + 2Ag. Phát biểu nào sau đây về phản ứng trên là đúng?",
+    options: {
+      A: "Ag+ khử Cu thành Cu2+.",
+      B: "Cu2+ có tính oxi hoá mạnh hơn Ag+.",
+      C: "Cu có tính khử yếu hơn Ag.",
+      D: "Cu là chất khử, Ag+ là chất oxi hoá."
+    },
+    correctAnswer: "D",
+    explanation: "Cu tăng số oxi hóa từ 0 lên +2 là chất khử; Ag+ giảm số oxi hóa từ +1 xuống 0 là chất oxi hóa."
+  },
+  {
+    id: "pin-8",
+    setId: "chuong-5-pin-dien",
+    question: "Cho thế điện cực chuẩn của các cặp oxi hoá – khử: Fe2+/Fe (-0,44 V), Na+/Na (-2,713 V), Ag+/Ag (+0,799 V), Mg2+/Mg (-2,353 V), Cu2+/Cu (+0,340 V). Ở điều kiện chuẩn, kim loại Cu khử được ion kim loại nào sau đây?",
+    options: { A: "Na+.", B: "Mg2+.", C: "Ag+.", D: "Fe2+." },
+    correctAnswer: "C",
+    explanation: "Theo quy tắc alpha, Cu (E° = +0,340 V) khử được các ion kim loại có cặp oxi hóa - khử có E° lớn hơn +0,340 V, đó là Ag+ (+0,799 V)."
+  },
+  {
+    id: "pin-9",
+    setId: "chuong-5-pin-dien",
+    question: "Trong pin điện hoá, quá trình khử",
+    options: {
+      A: "xảy ra ở cực âm.",
+      B: "xảy ra ở cực dương.",
+      C: "xảy ra ở cực âm và cực dương.",
+      D: "không xảy ra ở cả cực âm và cực dương."
+    },
+    correctAnswer: "B",
+    explanation: "Trong pin điện hóa (pin Galvani), quá trình oxi hóa xảy ra ở anode (cực âm) và quá trình khử xảy ra ở cathode (cực dương)."
+  },
+  {
+    id: "pin-10",
+    setId: "chuong-5-pin-dien",
+    question: "Trong cầu muối của pin điện hoá khi hoạt động, xảy ra sự di chuyển của các",
+    options: { A: "ion.", B: "electron.", C: "nguyên tử kim loại.", D: "phân tử nước." },
+    correctAnswer: "A",
+    explanation: "Cầu muối chứa dung dịch chất điện li trơ giúp duy trì sự trung hòa điện bằng cách cho các ion (cation và anion) di chuyển sang hai nửa pin."
+  },
+  {
+    id: "pin-11",
+    setId: "chuong-5-pin-dien",
+    question: "Phát biểu nào sau đây là đúng khi nói về pin Galvani?",
+    options: {
+      A: "Anode là điện cực dương.",
+      B: "Cathode là điện cực âm.",
+      C: "Ở điện cực âm xảy ra quá trình oxi hoá.",
+      D: "Dòng electron di chuyển từ cathode sang anode."
+    },
+    correctAnswer: "C",
+    explanation: "Trong pin Galvani, cực âm là anode (nơi xảy ra quá trình oxi hóa) và electron di chuyển từ anode (cực âm) sang cathode (cực dương)."
+  },
+  {
+    id: "pin-12",
+    setId: "chuong-5-pin-dien",
+    question: "Sức điện động của pin Galvani được tính như thế nào?",
+    options: {
+      A: "Bằng hiệu của thế điện cực chuẩn tương ứng của điện cực dương và điện cực âm.",
+      B: "Bằng tổng của thế điện cực chuẩn tương ứng của điện cực dương và điện cực âm.",
+      C: "Bằng tích của thế điện cực chuẩn tương ứng của điện cực dương và điện cực âm.",
+      D: "Bằng thương của thế điện cực chuẩn tương ứng của điện cực dương và điện cực âm."
+    },
+    correctAnswer: "A",
+    explanation: "Sức điện động chuẩn của pin Galvani: E°(pin) = E°(cathode / cực dương) - E°(anode / cực âm)."
+  },
+  {
+    id: "pin-13",
+    setId: "chuong-5-pin-dien",
+    question: "Trong quá trình hoạt động của pin điện Zn – Cu, dòng electron di chuyển từ",
+    options: {
+      A: "cực zinc (Zn) sang cực copper (Cu).",
+      B: "cực bên phải sang cực bên trái.",
+      C: "cathode sang anode.",
+      D: "cực dương sang cực âm."
+    },
+    correctAnswer: "A",
+    explanation: "Zn có tính khử mạnh hơn Cu nên đóng vai trò cực âm (anode), electron chuyển từ cực Zn sang cực Cu qua dây dẫn."
+  },
+  {
+    id: "pin-14",
+    setId: "chuong-5-pin-dien",
+    question: "Khi pin Galvani Zn – Cu hoạt động thì nồng độ",
+    options: {
+      A: "Cu2+ giảm, Zn2+ tăng.",
+      B: "Cu2+ giảm, Zn2+ giảm.",
+      C: "Cu2+ tăng, Zn2+ tăng.",
+      D: "Cu2+ tăng, Zn2+ giảm."
+    },
+    correctAnswer: "A",
+    explanation: "Tại cực Zn: Zn -> Zn2+ + 2e làm nồng độ Zn2+ tăng; tại cực Cu: Cu2+ + 2e -> Cu làm nồng độ Cu2+ giảm."
+  },
+  {
+    id: "pin-15",
+    setId: "chuong-5-pin-dien",
+    question: "Trong quá trình hoạt động của pin điện Ni – Cu, quá trình xảy ra ở anode là",
+    options: { A: "Ni -> Ni2+ + 2e.", B: "Cu -> Cu2+ + 2e.", C: "Cu2+ + 2e -> Cu.", D: "Ni2+ + 2e -> Ni." },
+    correctAnswer: "A",
+    explanation: "Ni có tính khử mạnh hơn Cu nên là anode (cực âm), nơi xảy ra quá trình oxi hóa: Ni -> Ni2+ + 2e."
+  },
+  {
+    id: "pin-16",
+    setId: "chuong-5-pin-dien",
+    question: "Trong quá trình hoạt động của pin điện Cu – Ag, điện cực Cu là",
+    options: {
+      A: "điện cực dương.",
+      B: "cathode.",
+      C: "điện cực bị giảm dần khối lượng.",
+      D: "nơi xảy ra quá trình khử."
+    },
+    correctAnswer: "C",
+    explanation: "Cu có tính khử mạnh hơn Ag nên là anode (cực âm), bị oxi hóa thành Cu2+ tan vào dung dịch -> khối lượng thanh Cu giảm dần."
+  },
+  {
+    id: "pin-17",
+    setId: "chuong-5-pin-dien",
+    question: "Một học sinh thực hiện ba thí nghiệm ở điều kiện chuẩn và quan sát được các hiện tượng sau: (1) Đồng kim loại không phản ứng với dung dịch Pb(NO3)2 1M. (2) Chì kim loại tan trong dung dịch AgNO3 1M và xuất hiện tinh thể Ag. (3) Bạc kim loại không phản ứng với dung dịch Cu(NO3)2 1M. Trật tự nào sau đây thể hiện đúng mức độ khử của ba kim loại?",
+    options: { A: "Cu > Pb > Ag.", B: "Pb > Cu > Ag.", C: "Cu > Ag > Pb.", D: "Pb > Ag > Cu." },
+    correctAnswer: "B",
+    explanation: "Từ (1): Pb khử mạnh hơn Cu; từ (2): Pb khử mạnh hơn Ag; từ (3): Cu khử mạnh hơn Ag -> thứ tự tính khử: Pb > Cu > Ag."
+  },
+  {
+    id: "pin-18",
+    setId: "chuong-5-pin-dien",
+    question: "Cho phản ứng hoá học: Cu + 2Fe3+ -> Cu2+ + 2Fe2+. Phát biểu nào sau đây về phản ứng trên không đúng?",
+    options: {
+      A: "Cu bị Fe3+ oxi hoá thành Cu2+.",
+      B: "Cu2+ có tính oxi hoá mạnh hơn Fe3+.",
+      C: "Fe3+ bị Cu khử thành Fe2+.",
+      D: "Cu là chất khử, Fe3+ là chất oxi hoá."
+    },
+    correctAnswer: "B",
+    explanation: "Vì phản ứng xảy ra theo chiều tạo Fe3+ và Cu2+ từ Cu và Fe3+ nên Fe3+ có tính oxi hóa mạnh hơn Cu2+ (B sai)."
+  },
+  {
+    id: "pin-19",
+    setId: "chuong-5-pin-dien",
+    question: "Cho các thế điện cực chuẩn: E°(Al3+/Al) = -1,66V; E°(Zn2+/Zn) = -0,76V; E°(Pb2+/Pb) = -0,13V; E°(Cu2+/Cu) = +0,34V. Trong các pin sau đây, pin có sức điện động chuẩn lớn nhất là",
+    options: { A: "Pin Pb – Cu.", B: "Pin Zn – Cu.", C: "Pin Zn – Pb.", D: "Pin Al – Zn." },
+    correctAnswer: "B",
+    explanation: "Tính E°(pin) = E°(cực dương) - E°(cực âm): Pb-Cu: 0,34 - (-0,13) = 0,47 V; Zn-Cu: 0,34 - (-0,76) = 1,10 V; Zn-Pb: -0,13 - (-0,76) = 0,63 V; Al-Zn: -0,76 - (-1,66) = 0,90 V -> Pin Zn - Cu lớn nhất (1,10 V)."
+  },
+  {
+    id: "pin-20",
+    setId: "chuong-5-pin-dien",
+    question: "Pin nhiên liệu được nghiên cứu rộng rãi nhằm thay thế nguồn nhiên liệu hóa thạch ngày càng cạn kiệt. Trong pin nhiên liệu, dòng điện được tạo ra do phản ứng oxi hóa nhiên liệu (hydrogen, carbon monooxide, methanol, ethanol, propane,...) bằng oxygen không khí. Pin nhiên liệu phổ biến hiện nay là pin hydrogen. Nhược điểm của pin nhiên liệu là",
+    options: {
+      A: "Nhiên liệu được bổ sung liên tục.",
+      B: "Thời gian hoạt động của pin không bị hạn chế.",
+      C: "Không tạo ra các sản phẩm gây ô nhiễm môi trường.",
+      D: "Giá thành cao."
+    },
+    correctAnswer: "D",
+    explanation: "Pin nhiên liệu có nhược điểm lớn là giá thành chế tạo cao và gặp khó khăn/chi phí trong lưu trữ, vận chuyển nhiên liệu (như H2)."
+  },
+  {
+    id: "pin-21",
+    setId: "chuong-5-pin-dien",
+    question: "Acquy chì là một loại acquy đơn giản, gồm bản cực dương bằng PbO2, bản cực âm bằng Pb, cả hai điện cực được đặt vào dung dịch H2SO4 loãng. Loại acquy này có thể sạc lại nhiều lần. Đây cũng là loại acquy được sử dụng phổ biến trên các dòng xe máy hiện nay với nhiều ưu điểm vượt trội. Nhược điểm của acquy chì là",
+    options: {
+      A: "dễ sản xuất, giá thành thấp.",
+      B: "gây ô nhiễm môi trường.",
+      C: "có khả năng trữ một lượng điện lớn trong bình ắc quy.",
+      D: "hoạt động ổn định."
+    },
+    correctAnswer: "B",
+    explanation: "Acquy chì có nhược điểm là nặng, cồng kềnh và chứa chì (Pb) cùng acid H2SO4 nên dễ gây ô nhiễm môi trường nếu xử lí không đúng cách."
+  },
+  {
+    id: "pin-22",
+    setId: "chuong-5-pin-dien",
+    question: "Cho các phát biểu sau: (a) Khác với acquy, chất phản ứng của pin nhiên liệu phải được cung cấp liên tục từ nguồn bên ngoài. (b) Pin nhiên liệu tạo ra điện năng nhờ năng lượng mặt trời. (c) Pin nhiên liệu biến đổi trực tiếp năng lượng hoá học thành điện năng. (d) Một trong những hạn chế của pin nhiên liệu là sự lưu trữ nhiên liệu. (e) Khi sử dụng, pin nhiên liệu không gây ô nhiễm môi trường. Số phát biểu đúng là",
+    options: { A: "2.", B: "3.", C: "4.", D: "5." },
+    correctAnswer: "C",
+    explanation: "Các phát biểu đúng gồm: (a), (c), (d), (e) -> 4 phát biểu đúng (b sai vì pin nhiên liệu hoạt động nhờ phản ứng oxi hóa - khử nhiên liệu bằng O2, không phải năng lượng mặt trời)."
+  }
+];
+
+</script>
+  <script>
+(() => {
+  "use strict";
+
+  const STORAGE_SETS_KEY = "hoa12_quiz_sets_v1";
+  const STORAGE_QUESTIONS_KEY = "hoa12_quiz_questions_v1";
+  const OPTION_KEYS = ["A", "B", "C", "D"];
+
+  // ==================== STATE ====================
+  const state = {
+    sets: [],
+    questions: [],
+    activeView: "home",
+    quiz: {
+      setId: null,
+      title: "",
+      items: [],
+      currentIndex: 0,
+      answers: {},
+      submitted: false,
+      reviewFilter: "all"
+    },
+    manage: {
+      search: "",
+      setId: "all"
+    }
+  };
+
+  // ==================== DOM HELPERS ====================
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.hidden = true;
+    }, 2800);
+  }
+
+  // ==================== STORAGE ====================
+  function loadData() {
+    try {
+      const rawSets = localStorage.getItem(STORAGE_SETS_KEY);
+      const rawQuestions = localStorage.getItem(STORAGE_QUESTIONS_KEY);
+      if (rawSets && rawQuestions) {
+        const parsedSets = JSON.parse(rawSets);
+        const parsedQuestions = JSON.parse(rawQuestions);
+        if (Array.isArray(parsedSets) && Array.isArray(parsedQuestions)) {
+          state.sets = parsedSets;
+          state.questions = parsedQuestions;
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn("Không thể đọc LocalStorage, dùng dữ liệu mặc định:", err);
+    }
+    state.sets = structuredClone(window.DEFAULT_SETS || []);
+    state.questions = structuredClone(window.DEFAULT_QUESTIONS || []);
+    saveData();
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_SETS_KEY, JSON.stringify(state.sets));
+      localStorage.setItem(STORAGE_QUESTIONS_KEY, JSON.stringify(state.questions));
+    } catch (err) {
+      showToast("Cảnh báo: Bộ nhớ trình duyệt đầy, không thể lưu thêm dữ liệu lớn.");
+    }
+  }
+
+  function getSetTitle(setId) {
+    const found = state.sets.find((s) => s.id === setId);
+    return found ? found.title : "Bộ đề khác";
+  }
+
+  // ==================== NAVIGATION ====================
+  function switchView(viewName) {
+    state.activeView = viewName;
+    $$(".view").forEach((el) => el.classList.remove("active"));
+    $(`#view-${viewName}`).classList.add("active");
+
+    $$(".nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.view === viewName);
+    });
+
+    if (viewName === "home") {
+      renderHome();
+    } else if (viewName === "manage") {
+      renderManage();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ==================== HOME VIEW ====================
+  function renderHome() {
+    const totalQuestions = state.questions.length;
+    const totalSets = state.sets.length;
+
+    $("#home-stats").innerHTML = `
+      <span>Tổng số bộ đề: <strong>${totalSets}</strong></span>
+      <span>Tổng số câu hỏi: <strong>${totalQuestions}</strong></span>
+      <span>Chế độ: <strong>Tự động chấm điểm &amp; xem giải thích</strong></span>
+    `;
+
+    const grid = $("#sets-grid");
+    const cards = [];
+
+    if (totalQuestions > 0) {
+      cards.push(`
+        <article class="card set-card set-card-featured">
+          <div>
+            <h2 class="set-title">Tổng hợp toàn bộ đề cương</h2>
+            <p class="set-desc">Làm bài ôn tập toàn bộ các chương trong ngân hàng câu hỏi hiện có.</p>
+          </div>
+          <div class="set-footer">
+            <span class="set-count">${totalQuestions} câu hỏi</span>
+            <button type="button" class="btn btn-primary btn-sm" data-start-set="all">Bắt đầu làm bài</button>
+          </div>
+        </article>
+      `);
+    }
+
+    state.sets.forEach((set) => {
+      const count = state.questions.filter((q) => q.setId === set.id).length;
+      cards.push(`
+        <article class="card set-card">
+          <div>
+            <h2 class="set-title">${escapeHtml(set.title)}</h2>
+            <p class="set-desc">${escapeHtml(set.description || "Bộ câu hỏi trắc nghiệm ôn tập.")}</p>
+          </div>
+          <div class="set-footer">
+            <span class="set-count">${count} câu hỏi</span>
+            <button type="button" class="btn btn-primary btn-sm" data-start-set="${escapeHtml(set.id)}" ${count === 0 ? "disabled" : ""}>
+              Bắt đầu làm bài
+            </button>
+          </div>
+        </article>
+      `);
+    });
+
+    grid.innerHTML = cards.join("");
+  }
+
+  // ==================== QUIZ VIEW ====================
+  function startQuiz(setId) {
+    const items =
+      setId === "all"
+        ? [...state.questions]
+        : state.questions.filter((q) => q.setId === setId);
+
+    if (items.length === 0) {
+      showToast("Bộ đề này chưa có câu hỏi nào.");
+      return;
+    }
+
+    state.quiz = {
+      setId,
+      title: setId === "all" ? "Tổng hợp toàn bộ đề cương" : getSetTitle(setId),
+      items,
+      currentIndex: 0,
+      answers: {},
+      submitted: false,
+      reviewFilter: "all"
+    };
+
+    $("#quiz-active-area").hidden = false;
+    $("#quiz-result-area").hidden = true;
+    switchView("quiz");
+    renderQuizQuestion();
+    renderNavigator();
+  }
+
+  function renderQuizQuestion() {
+    const { items, currentIndex, answers, title } = state.quiz;
+    const q = items[currentIndex];
+    const total = items.length;
+
+    $("#quiz-set-title").textContent = title;
+    $("#quiz-progress-text").textContent = `Câu ${currentIndex + 1} / ${total}`;
+    $("#quiz-progress-fill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+    $("#q-number-badge").textContent = `Câu ${currentIndex + 1}`;
+    $("#q-set-tag").textContent = getSetTitle(q.setId);
+    $("#q-text").textContent = q.question;
+
+    const imgWrap = $("#q-image-wrap");
+    const imgEl = $("#q-image");
+    if (q.image) {
+      imgEl.src = q.image;
+      imgWrap.hidden = false;
+    } else {
+      imgEl.removeAttribute("src");
+      imgWrap.hidden = true;
+    }
+
+    const selected = answers[q.id];
+    const optionsEl = $("#options-list");
+    optionsEl.innerHTML = OPTION_KEYS.map((key) => {
+      const optText = q.options?.[key] ?? "";
+      const optImg = q.optionImages?.[key] ?? "";
+      const isSelected = selected === key;
+      return `
+        <button type="button" class="option-btn ${isSelected ? "selected" : ""}" data-option="${key}" role="radio" aria-checked="${isSelected}">
+          <span class="option-key">${key}</span>
+          <span class="option-content">
+            <span>${escapeHtml(optText)}</span>
+            ${optImg ? `<img class="option-img" src="${escapeHtml(optImg)}" alt="Hình phương án ${key}" />` : ""}
+          </span>
+        </button>
+      `;
+    }).join("");
+
+    $("#btn-prev").disabled = currentIndex === 0;
+    $("#btn-next").disabled = currentIndex === total - 1;
+  }
+
+  function renderNavigator() {
+    const { items, currentIndex, answers } = state.quiz;
+    const answeredCount = items.filter((q) => Boolean(answers[q.id])).length;
+    $("#navigator-answered-count").textContent = `${answeredCount}/${items.length} đã chọn`;
+
+    $("#navigator-grid").innerHTML = items
+      .map((q, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isAnswered = Boolean(answers[q.id]);
+        const classes = ["nav-dot"];
+        if (isAnswered) classes.push("answered");
+        if (isCurrent) classes.push("current");
+        return `<button type="button" class="${classes.join(" ")}" data-jump="${idx}" aria-label="Câu ${idx + 1}">${idx + 1}</button>`;
+      })
+      .join("");
+  }
+
+  function selectOption(key) {
+    if (state.quiz.submitted) return;
+    const q = state.quiz.items[state.quiz.currentIndex];
+    state.quiz.answers[q.id] = key;
+    renderQuizQuestion();
+    renderNavigator();
+  }
+
+  function submitQuiz() {
+    const { items, answers } = state.quiz;
+    const unanswered = items.filter((q) => !answers[q.id]).length;
+
+    if (unanswered > 0) {
+      const ok = window.confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài không?`);
+      if (!ok) return;
+    }
+
+    state.quiz.submitted = true;
+    state.quiz.reviewFilter = "all";
+
+    let correct = 0;
+    items.forEach((q) => {
+      if (answers[q.id] === q.correctAnswer) correct += 1;
+    });
+    const wrong = items.length - correct;
+    const percent = Math.round((correct / items.length) * 100);
+
+    $("#res-percent").textContent = `${percent}%`;
+    $("#res-correct").textContent = String(correct);
+    $("#res-wrong").textContent = String(wrong);
+    $("#res-total").textContent = String(items.length);
+
+    $$("#review-filters .pill").forEach((pill) => {
+      pill.classList.toggle("active", pill.dataset.filter === "all");
+    });
+
+    $("#quiz-active-area").hidden = true;
+    $("#quiz-result-area").hidden = false;
+    renderReviewList();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderReviewList() {
+    const { items, answers, reviewFilter } = state.quiz;
+
+    const filtered = items
+      .map((q, idx) => ({ q, idx, userAns: answers[q.id] || null }))
+      .filter(({ q, userAns }) => {
+        const isCorrect = userAns === q.correctAnswer;
+        if (reviewFilter === "correct") return isCorrect;
+        if (reviewFilter === "wrong") return !isCorrect;
+        return true;
+      });
+
+    if (filtered.length === 0) {
+      $("#review-list").innerHTML = `<div class="card review-card"><p class="lead" style="margin:0">Không có câu hỏi nào trong mục lọc này.</p></div>`;
+      return;
+    }
+
+    $("#review-list").innerHTML = filtered
+      .map(({ q, idx, userAns }) => {
+        const isCorrect = userAns === q.correctAnswer;
+        const statusHtml = isCorrect
+          ? `<span class="status-tag status-correct">Đúng</span>`
+          : `<span class="status-tag status-wrong">${userAns ? "Sai" : "Chưa trả lời"}</span>`;
+
+        const optionsHtml = OPTION_KEYS.map((key) => {
+          const classes = ["review-opt"];
+          if (key === q.correctAnswer) classes.push("is-correct");
+          else if (key === userAns && !isCorrect) classes.push("is-user-wrong");
+
+          const img = q.optionImages?.[key]
+            ? `<img class="option-img" src="${escapeHtml(q.optionImages[key])}" alt="Ảnh ${key}" />`
+            : "";
+
+          return `<div class="${classes.join(" ")}"><strong>${key}.</strong> ${escapeHtml(q.options?.[key] ?? "")}${img}</div>`;
+        }).join("");
+
+        return `
+          <article class="card review-card">
+            <div class="review-card-header">
+              <strong>Câu ${idx + 1} · ${escapeHtml(getSetTitle(q.setId))}</strong>
+              ${statusHtml}
+            </div>
+            <p class="question-text" style="margin-bottom:0.75rem">${escapeHtml(q.question)}</p>
+            ${q.image ? `<div class="question-media"><img src="${escapeHtml(q.image)}" alt="Hình câu hỏi" /></div>` : ""}
+            <div class="review-options">${optionsHtml}</div>
+            <div style="font-size:0.875rem; color: var(--text-muted);">
+              Bạn chọn: <strong>${userAns || "—"}</strong> · Đáp án đúng: <strong class="text-success">${q.correctAnswer}</strong>
+            </div>
+            ${q.explanation ? `<div class="explanation-box"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>` : ""}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // ==================== MANAGE VIEW ====================
+  function populateSetSelects() {
+    const filterEl = $("#manage-set-filter");
+    const prevFilter = filterEl.value || "all";
+    filterEl.innerHTML =
+      `<option value="all">Tất cả bộ đề (${state.questions.length})</option>` +
+      state.sets
+        .map((s) => {
+          const count = state.questions.filter((q) => q.setId === s.id).length;
+          return `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)} (${count})</option>`;
+        })
+        .join("");
+    filterEl.value = state.sets.some((s) => s.id === prevFilter) ? prevFilter : "all";
+
+    const formSetEl = $("#form-set");
+    const importSetEl = $("#import-target-set");
+    const optionsHtml = state.sets
+      .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`)
+      .join("");
+    formSetEl.innerHTML = optionsHtml;
+    importSetEl.innerHTML = optionsHtml;
+  }
+
+  function renderManage() {
+    populateSetSelects();
+    const query = state.manage.search.trim().toLowerCase();
+    const setFilter = $("#manage-set-filter").value;
+
+    const filtered = state.questions.filter((q) => {
+      if (setFilter !== "all" && q.setId !== setFilter) return false;
+      if (!query) return true;
+      return (
+        q.question.toLowerCase().includes(query) ||
+        (q.explanation || "").toLowerCase().includes(query)
+      );
+    });
+
+    $("#manage-count").textContent = `Hiển thị ${filtered.length} / ${state.questions.length} câu hỏi`;
+
+    const listEl = $("#manage-list");
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="card manage-item"><p class="lead" style="margin:0">Không tìm thấy câu hỏi phù hợp.</p></div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map(
+        (q, i) => `
+        <article class="card manage-item">
+          <div class="manage-item-body">
+            <div class="manage-item-meta">
+              <span>#${i + 1}</span>
+              <span>${escapeHtml(getSetTitle(q.setId))}</span>
+              <span class="badge-answer">Đáp án: ${escapeHtml(q.correctAnswer)}</span>
+              ${q.image ? `<span>[Có ảnh]</span>` : ""}
+            </div>
+            <div class="manage-item-q">${escapeHtml(q.question)}</div>
+            ${q.explanation ? `<div style="font-size:0.85rem; color:var(--text-muted)">Giải thích: ${escapeHtml(q.explanation)}</div>` : ""}
+          </div>
+          <div class="manage-item-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-edit-id="${escapeHtml(q.id)}">Sửa</button>
+            <button type="button" class="btn btn-ghost btn-sm text-danger" data-delete-id="${escapeHtml(q.id)}">Xóa</button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  // ==================== QUESTION MODAL (ADD / EDIT) ====================
+  function updateQuestionImagePreview(src) {
+    const preview = $("#form-q-image-preview");
+    const clearBtn = $("#btn-clear-q-image");
+    if (src) {
+      preview.querySelector("img").src = src;
+      preview.hidden = false;
+      clearBtn.hidden = false;
+    } else {
+      preview.querySelector("img").removeAttribute("src");
+      preview.hidden = true;
+      clearBtn.hidden = true;
+    }
+  }
+
+  function openQuestionModal(questionId = null) {
+    populateSetSelects();
+    const form = $("#question-form");
+    form.reset();
+    $("#form-new-set").value = "";
+
+    if (questionId) {
+      const q = state.questions.find((item) => item.id === questionId);
+      if (!q) return;
+      $("#modal-title").textContent = "Chỉnh sửa câu hỏi";
+      $("#form-q-id").value = q.id;
+      $("#form-set").value = q.setId;
+      $("#form-question").value = q.question;
+      $("#form-q-image-url").value = q.image || "";
+      updateQuestionImagePreview(q.image || "");
+      OPTION_KEYS.forEach((k) => {
+        $(`#form-opt-${k}`).value = q.options?.[k] || "";
+        $(`#form-opt-img-${k}`).value = q.optionImages?.[k] || "";
+      });
+      $("#form-correct").value = q.correctAnswer;
+      $("#form-explanation").value = q.explanation || "";
+    } else {
+      $("#modal-title").textContent = "Thêm câu hỏi mới";
+      $("#form-q-id").value = "";
+      const activeFilter = $("#manage-set-filter").value;
+      if (activeFilter !== "all") {
+        $("#form-set").value = activeFilter;
+      }
+      updateQuestionImagePreview("");
+    }
+
+    $("#question-modal").hidden = false;
+    $("#form-question").focus();
+  }
+
+  function closeQuestionModal() {
+    $("#question-modal").hidden = true;
+  }
+
+  function handleSaveQuestion(e) {
+    e.preventDefault();
+    const id = $("#form-q-id").value;
+    const newSetName = $("#form-new-set").value.trim();
+    let setId = $("#form-set").value;
+
+    if (newSetName) {
+      const slug =
+        "set-" +
+        newSetName
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "") +
+        "-" +
+        Date.now().toString(36).slice(-4);
+      state.sets.push({
+        id: slug,
+        title: newSetName,
+        description: "Bộ đề do người dùng tạo."
+      });
+      setId = slug;
+    }
+
+    const optionImages = {};
+    OPTION_KEYS.forEach((k) => {
+      const val = $(`#form-opt-img-${k}`).value.trim();
+      if (val) optionImages[k] = val;
+    });
+
+    const payload = {
+      id: id || `q-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      setId,
+      question: $("#form-question").value.trim(),
+      image: $("#form-q-image-url").value.trim() || undefined,
+      options: {
+        A: $("#form-opt-A").value.trim(),
+        B: $("#form-opt-B").value.trim(),
+        C: $("#form-opt-C").value.trim(),
+        D: $("#form-opt-D").value.trim()
+      },
+      optionImages: Object.keys(optionImages).length > 0 ? optionImages : undefined,
+      correctAnswer: $("#form-correct").value,
+      explanation: $("#form-explanation").value.trim()
+    };
+
+    if (id) {
+      const idx = state.questions.findIndex((q) => q.id === id);
+      if (idx !== -1) state.questions[idx] = payload;
+      showToast("Đã cập nhật câu hỏi.");
+    } else {
+      state.questions.unshift(payload);
+      showToast("Đã thêm câu hỏi mới.");
+    }
+
+    saveData();
+    closeQuestionModal();
+    renderManage();
+  }
+
+  function deleteQuestion(id) {
+    if (!window.confirm("Bạn có chắc muốn xóa câu hỏi này không?")) return;
+    state.questions = state.questions.filter((q) => q.id !== id);
+    saveData();
+    renderManage();
+    showToast("Đã xóa câu hỏi.");
+  }
+
+  function readImageAsDataUrl(file, callback) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => callback(String(reader.result));
+    reader.readAsDataURL(file);
+  }
+
+  // ==================== IMPORT / EXPORT / RESET ====================
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          cell += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(cell.trim());
+          cell = "";
+        } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+          if (ch === "\r") i++;
+          row.push(cell.trim());
+          if (row.some((c) => c !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+    }
+    row.push(cell.trim());
+    if (row.some((c) => c !== "")) rows.push(row);
+    return rows;
+  }
+
+  function normalizeImportedQuestion(item, defaultSetId) {
+    if (!item || typeof item !== "object") return null;
+    const question = String(item.question || "").trim();
+    const opts = item.options || {};
+    const A = String(opts.A ?? item.A ?? "").trim();
+    const B = String(opts.B ?? item.B ?? "").trim();
+    const C = String(opts.C ?? item.C ?? "").trim();
+    const D = String(opts.D ?? item.D ?? "").trim();
+    const correct = String(item.correctAnswer || "").trim().toUpperCase();
+
+    if (!question || !A || !B || !C || !D || !OPTION_KEYS.includes(correct)) {
+      return null;
+    }
+
+    const targetSetId =
+      item.setId && state.sets.some((s) => s.id === item.setId) ? item.setId : defaultSetId;
+
+    return {
+      id: item.id || `imp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      setId: targetSetId,
+      question,
+      image: item.image || undefined,
+      options: { A, B, C, D },
+      optionImages: item.optionImages || undefined,
+      correctAnswer: correct,
+      explanation: String(item.explanation || "").trim()
+    };
+  }
+
+  function handleImportConfirm() {
+    const fileInput = $("#import-file");
+    const statusEl = $("#import-status");
+    const targetSetId = $("#import-target-set").value;
+    const file = fileInput.files[0];
+
+    if (!file) {
+      statusEl.textContent = "Vui lòng chọn một tệp .json hoặc .csv.";
+      statusEl.hidden = false;
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const text = String(reader.result || "");
+        let rawItems = [];
+
+        if (file.name.toLowerCase().endsWith(".json")) {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) {
+            rawItems = parsed;
+          } else if (parsed && Array.isArray(parsed.questions)) {
+            if (Array.isArray(parsed.sets)) {
+              parsed.sets.forEach((s) => {
+                if (s.id && s.title && !state.sets.some((ex) => ex.id === s.id)) {
+                  state.sets.push(s);
+                }
+              });
+            }
+            rawItems = parsed.questions;
+          } else if (parsed && typeof parsed === "object") {
+            rawItems = [parsed];
+          }
+        } else if (file.name.toLowerCase().endsWith(".csv")) {
+          const rows = parseCsv(text);
+          if (rows.length < 2) throw new Error("Tệp CSV cần có dòng tiêu đề và ít nhất 1 dòng dữ liệu.");
+          const header = rows[0].map((h) => h.toLowerCase());
+          const idxQ = header.indexOf("question");
+          const idxA = header.indexOf("a");
+          const idxB = header.indexOf("b");
+          const idxC = header.indexOf("c");
+          const idxD = header.indexOf("d");
+          const idxAns = header.indexOf("correctanswer");
+          const idxExp = header.indexOf("explanation");
+
+          rawItems = rows.slice(1).map((cols) => ({
+            question: cols[idxQ >= 0 ? idxQ : 0],
+            options: {
+              A: cols[idxA >= 0 ? idxA : 1],
+              B: cols[idxB >= 0 ? idxB : 2],
+              C: cols[idxC >= 0 ? idxC : 3],
+              D: cols[idxD >= 0 ? idxD : 4]
+            },
+            correctAnswer: cols[idxAns >= 0 ? idxAns : 5],
+            explanation: cols[idxExp >= 0 ? idxExp : 6] || ""
+          }));
+        } else {
+          throw new Error("Chỉ hỗ trợ tệp .json hoặc .csv.");
+        }
+
+        const validItems = rawItems
+          .map((item) => normalizeImportedQuestion(item, targetSetId))
+          .filter(Boolean);
+
+        if (validItems.length === 0) {
+          statusEl.textContent = "Không tìm thấy câu hỏi hợp lệ nào trong tệp.";
+          statusEl.hidden = false;
+          return;
+        }
+
+        state.questions.unshift(...validItems);
+        saveData();
+        renderManage();
+        $("#import-modal").hidden = true;
+        fileInput.value = "";
+        statusEl.hidden = true;
+        showToast(`Đã nhập thành công ${validItems.length} câu hỏi.`);
+      } catch (err) {
+        statusEl.textContent = `Lỗi đọc tệp: ${err.message}`;
+        statusEl.hidden = false;
+      }
+    };
+    reader.readAsText(file, "UTF-8");
+  }
+
+  function exportJson() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      sets: state.sets,
+      questions: state.questions
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `hoa12-quiz-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Đã xuất tệp sao lưu JSON.");
+  }
+
+  function resetToDefault() {
+    if (!window.confirm("Khôi phục lại toàn bộ bộ câu hỏi Hóa học 12 mặc định? Mọi chỉnh sửa hiện tại sẽ bị ghi đè.")) {
+      return;
+    }
+    state.sets = structuredClone(window.DEFAULT_SETS || []);
+    state.questions = structuredClone(window.DEFAULT_QUESTIONS || []);
+    saveData();
+    renderManage();
+    showToast("Đã khôi phục ngân hàng câu hỏi mặc định.");
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  function bindEvents() {
+    $("#brand-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      switchView("home");
+    });
+
+    $$(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    $("#sets-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-start-set]");
+      if (btn) startQuiz(btn.dataset.startSet);
+    });
+
+    $("#btn-exit-quiz").addEventListener("click", () => switchView("home"));
+
+    $("#options-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-option]");
+      if (btn) selectOption(btn.dataset.option);
+    });
+
+    $("#btn-prev").addEventListener("click", () => {
+      if (state.quiz.currentIndex > 0) {
+        state.quiz.currentIndex -= 1;
+        renderQuizQuestion();
+        renderNavigator();
+      }
+    });
+
+    $("#btn-next").addEventListener("click", () => {
+      if (state.quiz.currentIndex < state.quiz.items.length - 1) {
+        state.quiz.currentIndex += 1;
+        renderQuizQuestion();
+        renderNavigator();
+      }
+    });
+
+    $("#navigator-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-jump]");
+      if (btn) {
+        state.quiz.currentIndex = Number(btn.dataset.jump);
+        renderQuizQuestion();
+        renderNavigator();
+      }
+    });
+
+    $("#btn-submit-quiz").addEventListener("click", submitQuiz);
+
+    $("#btn-retake").addEventListener("click", () => startQuiz(state.quiz.setId));
+    $("#btn-back-home").addEventListener("click", () => switchView("home"));
+
+    $("#review-filters").addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-filter]");
+      if (!pill) return;
+      state.quiz.reviewFilter = pill.dataset.filter;
+      $$("#review-filters .pill").forEach((p) => p.classList.toggle("active", p === pill));
+      renderReviewList();
+    });
+
+    // Manage view
+    $("#manage-search").addEventListener("input", (e) => {
+      state.manage.search = e.target.value;
+      renderManage();
+    });
+
+    $("#manage-set-filter").addEventListener("change", () => renderManage());
+
+    $("#manage-list").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-id]");
+      if (editBtn) openQuestionModal(editBtn.dataset.editId);
+
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) deleteQuestion(delBtn.dataset.deleteId);
+    });
+
+    $("#btn-open-add").addEventListener("click", () => openQuestionModal());
+    $("#btn-close-modal").addEventListener("click", closeQuestionModal);
+    $("#btn-cancel-modal").addEventListener("click", closeQuestionModal);
+    $("#question-form").addEventListener("submit", handleSaveQuestion);
+
+    $("#form-q-image-url").addEventListener("input", (e) => {
+      updateQuestionImagePreview(e.target.value.trim());
+    });
+
+    $("#form-q-image-file").addEventListener("change", (e) => {
+      readImageAsDataUrl(e.target.files[0], (dataUrl) => {
+        $("#form-q-image-url").value = dataUrl;
+        updateQuestionImagePreview(dataUrl);
+      });
+    });
+
+    $("#btn-clear-q-image").addEventListener("click", () => {
+      $("#form-q-image-url").value = "";
+      $("#form-q-image-file").value = "";
+      updateQuestionImagePreview("");
+    });
+
+    $$(".opt-img-file").forEach((input) => {
+      input.addEventListener("change", (e) => {
+        const opt = input.dataset.opt;
+        readImageAsDataUrl(e.target.files[0], (dataUrl) => {
+          $(`#form-opt-img-${opt}`).value = dataUrl;
+        });
+      });
+    });
+
+    // Import / Export / Reset
+    $("#btn-open-import").addEventListener("click", () => {
+      populateSetSelects();
+      $("#import-status").hidden = true;
+      $("#import-modal").hidden = false;
+    });
+    $("#btn-close-import").addEventListener("click", () => ($("#import-modal").hidden = true));
+    $("#btn-cancel-import").addEventListener("click", () => ($("#import-modal").hidden = true));
+    $("#btn-confirm-import").addEventListener("click", handleImportConfirm);
+    $("#btn-export-json").addEventListener("click", exportJson);
+    $("#btn-reset-default").addEventListener("click", resetToDefault);
+  }
+
+  // ==================== INIT ====================
+  loadData();
+  bindEvents();
+  renderHome();
+})();
+
+</script>
+</body>
+</html>
